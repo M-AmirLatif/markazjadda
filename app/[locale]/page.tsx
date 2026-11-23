@@ -252,6 +252,43 @@ export default function HomePage({ params }: { params: { locale: string } }) {
         </div>
       </section>
 
+      {/* Trust & Official Accreditation Bar */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-12">
+        <div className="p-4 sm:p-6 rounded-2xl bg-neutral-900/90 border border-shop-gold/25 backdrop-blur-md flex flex-wrap items-center justify-between gap-4 text-xs">
+          {/* Item 1: CR */}
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-shop-gold shrink-0" />
+            <span className="text-white font-bold">{isArabic ? "السجل التجاري:" : "CR No:"}</span>
+            <span className="text-shop-gold font-mono font-bold">7040610946</span>
+          </div>
+
+          {/* Item 2: Government Permit */}
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" />
+            <span className="text-slate-200">
+              {isArabic ? "معتمد لإصلاح الحوادث (إذن إصلاح مركبة - ارتح / نجم / المرور)" : "Approved Repair Permit (Ertah / Najm / Moroor)"}
+            </span>
+          </div>
+
+          {/* Item 3: Hours */}
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+            <span className="text-slate-200">
+              {isArabic ? "السبت – الخميس: 9:00 ص – 10:00 م | الجمعة: بعد العصر" : "Sat–Thu: 9:00 AM – 10:00 PM | Fri: After Asr"}
+            </span>
+          </div>
+
+          {/* Item 4: Payment Badges */}
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+            <span className="px-2 py-0.5 rounded bg-black/60 border border-shop-gold/30 text-shop-gold">مدى Mada</span>
+            <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10">شبكة POS</span>
+            <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10">{isArabic ? "الأهلي SNB" : "SNB"}</span>
+            <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10">{isArabic ? "كاش" : "Cash"}</span>
+            <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10">Apple Pay</span>
+          </div>
+        </div>
+      </section>
+
       {/* 3. SERVICES PREVIEW SECTION */}
       <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -406,6 +443,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {siteConfig.team.map((member) => {
+              const name = isArabic ? member.nameAr : member.nameEn;
               const role = isArabic ? member.roleAr : member.roleEn;
               const specialty = isArabic ? member.specialtyAr : member.specialtyEn;
               const exp = isArabic ? member.experienceAr : member.experienceEn;
@@ -413,8 +451,8 @@ export default function HomePage({ params }: { params: { locale: string } }) {
 
               const whatsappConsultUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
                 isArabic
-                  ? `السلام عليكم، أود استشارة ${role} بخصوص سيارتي.`
-                  : `Hello Markaz Jadda, I want to consult your ${role} about my car.`
+                  ? `السلام عليكم، أود استشارة ${name} (${role}) بخصوص سيارتي.`
+                  : `Hello Markaz Jadda, I want to consult ${name} (${role}) about my car.`
               )}`;
 
               return (
@@ -428,7 +466,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
                         <source type="image/webp" srcSet={`${member.imageThumb} 400w, ${member.image} 800w`} />
                         <img
                           src={member.image}
-                          alt={role}
+                          alt={`${name} - ${role}`}
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                           loading="lazy"
                         />
@@ -441,10 +479,15 @@ export default function HomePage({ params }: { params: { locale: string } }) {
                       </div>
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-extrabold text-white mb-1 group-hover:text-shop-gold transition-colors">
-                      {role}
-                    </h3>
-                    <p className="text-xs font-semibold text-shop-gold mb-4">
+                    <div className="mb-2">
+                      <span className="text-[11px] font-bold text-shop-gold px-2.5 py-0.5 rounded-md bg-shop-gold/10 border border-shop-gold/25 inline-block mb-1.5">
+                        {role}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-shop-gold transition-colors">
+                        {name}
+                      </h3>
+                    </div>
+                    <p className="text-xs font-semibold text-slate-300 mb-4">
                       {specialty}
                     </p>
 

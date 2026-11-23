@@ -24,11 +24,30 @@ export const Footer: React.FC<FooterProps> = ({ locale, dict }) => {
             <p className="text-sm text-shop-muted leading-relaxed">
               {isArabic ? siteConfig.tagline.ar : siteConfig.tagline.en}
             </p>
-            <div className="pt-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>{isArabic ? "ورشة معتمدة بجدة · أسعار منافسة" : "Certified Workshop · Honest Pricing"}</span>
-              </span>
+            <div className="space-y-2 pt-1">
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>{isArabic ? "ورشة معتمدة بجدة · ضمان سنتين" : "Certified Workshop · 2-Yr Warranty"}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                  <span>{isArabic ? "إذن إصلاح معتمد (ارتح / نجم / المرور)" : "Approved Repair Permit (Moroor / Najm)"}</span>
+                </span>
+              </div>
+
+              {/* Payment Methods Badges */}
+              <div className="pt-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-shop-gold block mb-1.5">
+                  {isArabic ? "طرق الدفع المتاحة:" : "Accepted Payments:"}
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+                  <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-shop-gold/25 text-shop-gold">مدى Mada</span>
+                  <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-white/10">شبكة Shabka POS</span>
+                  <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-white/10">{isArabic ? "تحويل الأهلي SNB" : "SNB Bank"}</span>
+                  <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-white/10">{isArabic ? "كاش نقداً" : "Cash"}</span>
+                  <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-white/10">Apple Pay</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -149,9 +168,16 @@ export const Footer: React.FC<FooterProps> = ({ locale, dict }) => {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-shop-muted">
-          <p>
-            {dict.common.copyright.replace("{year}", currentYear.toString())}
-          </p>
+          <div>
+            <p>
+              {dict.common.copyright.replace("{year}", currentYear.toString())}
+            </p>
+            <p className="mt-1 text-slate-400">
+              {isArabic
+                ? "السجل التجاري: 7040610946 · بإشراف وإدارة م. شهباز مجيد"
+                : "Commercial Registration No: 7040610946 · Supervised by M. Shahbaz Majeed"}
+            </p>
+          </div>
           <p className="text-center md:text-end">
             {dict.common.noCookies}
           </p>

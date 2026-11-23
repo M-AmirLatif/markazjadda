@@ -90,6 +90,22 @@ export default function BookPage({ params }: { params: { locale: string } }) {
                 </p>
               </div>
             </div>
+
+            <div className="flex items-start gap-3 pt-3 border-t border-white/5">
+              <span className="w-4 h-4 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                ✓
+              </span>
+              <div>
+                <strong className="block text-white mb-0.5">
+                  {isArabic ? "إذن إصلاح مركبة معتمد" : "Official Vehicle Repair Permit"}
+                </strong>
+                <p className="text-shop-muted leading-relaxed">
+                  {isArabic
+                    ? "نستقبل السيارات الصادر لها إذن إصلاح من المرور أو نجم (منصة ارتح) مع توثيق الصور والعداد والقيمة المعتمدة."
+                    : "We accept collision vehicles with official repair permits from Moroor or Najm (Ertah portal) with full documentation."}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 

@@ -106,15 +106,50 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
             </a>
           </div>
 
-          {/* Card 3: Hours */}
-          <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel">
-            <h2 className="text-base font-bold text-white mb-3 flex items-center gap-2">
+          {/* Card 3: Hours & Schedule */}
+          <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel space-y-3">
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
               <Clock className="w-5 h-5 text-shop-gold" />
               <span>{dict.contactPage.hoursTitle}</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              {isArabic ? siteConfig.hours.displayAr : siteConfig.hours.displayEn}
-            </p>
+            <div className="space-y-1.5 text-xs sm:text-sm text-slate-300">
+              <div className="flex justify-between items-center py-1 border-b border-white/5">
+                <span className="font-semibold text-white">{isArabic ? "السبت – الخميس:" : "Saturday – Thursday:"}</span>
+                <span className="text-shop-gold font-bold">9:00 AM – 10:00 PM</span>
+              </div>
+              <div className="flex justify-between items-center py-1">
+                <span className="font-semibold text-white">{isArabic ? "الجمعة:" : "Friday:"}</span>
+                <span className="text-shop-gold font-bold">{isArabic ? "5:00 م – 10:00 م (بعد العصر)" : "5:00 PM – 10:00 PM (After Asr)"}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 4: Official CR & Payment Methods */}
+          <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel space-y-4">
+            <div>
+              <span className="text-xs text-shop-muted block mb-1">
+                {isArabic ? "التسجيل التجاري والاعتماد الرسمي:" : "Commercial Registration & Licensing:"}
+              </span>
+              <p className="text-sm font-bold text-white">
+                {isArabic ? "السجل التجاري: 7040610946" : "CR Number: 7040610946"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">
+                {isArabic ? "إشراف وإدارة: م. شهباز مجيد" : "Supervised by: M. Shahbaz Majeed"}
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-white/5">
+              <span className="text-xs font-bold text-shop-gold block mb-2">
+                {isArabic ? "طرق الدفع المتاحة بالمركز:" : "Accepted Payment Methods:"}
+              </span>
+              <div className="flex flex-wrap gap-1.5 text-xs text-slate-200">
+                <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-shop-gold/30 text-shop-gold font-semibold">مدى Mada</span>
+                <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/10 font-medium">شبكة Shabka POS</span>
+                <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/10 font-medium">{isArabic ? "تحويل الأهلي SNB" : "SNB Transfer"}</span>
+                <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/10 font-medium">{isArabic ? "كاش نقداً" : "Cash"}</span>
+                <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/10 font-medium">Apple Pay</span>
+              </div>
+            </div>
           </div>
         </div>
 

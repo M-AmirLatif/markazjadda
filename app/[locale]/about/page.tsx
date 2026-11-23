@@ -96,8 +96,9 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {siteConfig.team.map((member) => {
+            const name = isArabic ? member.nameAr : member.nameEn;
             const role = isArabic ? member.roleAr : member.roleEn;
             const specialty = isArabic ? member.specialtyAr : member.specialtyEn;
             const exp = isArabic ? member.experienceAr : member.experienceEn;
@@ -106,8 +107,8 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
 
             const whatsappConsultUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
               isArabic
-                ? `السلام عليكم، أود استشارة ${role} بخصوص سيارتي وإرسال الصور.`
-                : `Hello Markaz Jadda, I want to consult your ${role} regarding my car.`
+                ? `السلام عليكم، أود استشارة ${name} (${role}) بخصوص سيارتي وإرسال الصور.`
+                : `Hello Markaz Jadda, I want to consult ${name} (${role}) regarding my car.`
             )}`;
 
             return (
@@ -122,7 +123,7 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
                       <source type="image/webp" srcSet={`${member.imageThumb} 400w, ${member.image} 800w`} />
                       <img
                         src={member.image}
-                        alt={role}
+                        alt={`${name} - ${role}`}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                         loading="lazy"
                       />
@@ -145,10 +146,15 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
                   {/* Body Content */}
                   <div className="p-6 sm:p-8 space-y-6">
                     <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-xs font-bold text-shop-gold px-2.5 py-0.5 rounded-md bg-shop-gold/10 border border-shop-gold/25">
+                          {role}
+                        </span>
+                      </div>
                       <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-1.5 group-hover:text-shop-gold transition-colors">
-                        {role}
+                        {name}
                       </h3>
-                      <p className="text-xs sm:text-sm font-semibold text-shop-gold">
+                      <p className="text-xs sm:text-sm font-semibold text-slate-300">
                         {specialty}
                       </p>
                     </div>
@@ -190,13 +196,104 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
                   >
                     <MessageCircle className="w-4 h-4 fill-current" />
                     <span>
-                      {isArabic ? `تواصل واستشر ${role}` : `Consult ${role}`}
+                      {isArabic ? `تواصل واستشر ${name}` : `Consult ${name}`}
                     </span>
                   </a>
                 </div>
               </div>
             );
           })}
+        </div>
+
+        {/* Workshop Management & Technical Supervision Card */}
+        <div className="p-6 sm:p-8 rounded-3xl bg-shop-card border border-shop-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6 glossy-panel">
+          <div className="space-y-2">
+            <span className="text-xs font-bold text-shop-gold uppercase tracking-wider bg-shop-gold/10 px-3 py-1 rounded-full border border-shop-gold/20 inline-block">
+              {isArabic ? "الإشراف الإداري والفني المباشر" : "General Management & Inspection"}
+            </span>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+              {isArabic ? siteConfig.supervisor.nameAr : siteConfig.supervisor.nameEn}
+            </h3>
+            <p className="text-xs sm:text-sm text-shop-gold font-medium">
+              {isArabic ? siteConfig.supervisor.roleAr : siteConfig.supervisor.roleEn} · {isArabic ? "السجل التجاري: 7040610946" : "CR No: 7040610946"}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed pt-1">
+              {isArabic ? siteConfig.supervisor.bioAr : siteConfig.supervisor.bioEn}
+            </p>
+          </div>
+
+          <a
+            href={`tel:${siteConfig.supervisor.phoneRaw}`}
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-shop-charcoal hover:bg-neutral-800 text-white border border-shop-border font-bold text-xs sm:text-sm transition-all"
+          >
+            <span>{isArabic ? "الاتصال بالإدارة:" : "Call Management:"}</span>
+            <span className="text-shop-gold phone-number">{siteConfig.supervisor.phone}</span>
+          </a>
+        </div>
+      </section>
+
+      {/* Official Government Accident Repair Permit & Legal Section */}
+      <section className="mb-24">
+        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-blue-950/40 via-shop-card to-shop-charcoal border border-blue-500/30">
+          <div className="max-w-3xl">
+            <span className="text-xs font-bold text-blue-400 uppercase tracking-wider bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20 inline-block mb-3">
+              {isArabic ? "نظام إذن إصلاح المركبات الرسمي" : "Official Vehicle Repair Permit System"}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+              {isArabic ? siteConfig.accidentPermit.titleAr : siteConfig.accidentPermit.titleEn}
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed mb-6">
+              {isArabic ? siteConfig.accidentPermit.descAr : siteConfig.accidentPermit.descEn}
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 text-center">
+                <span className="block text-blue-400 font-bold mb-1">✓ {isArabic ? "رقم اللوحة" : "Car Plate"}</span>
+                <span className="text-slate-400 text-[11px]">{isArabic ? "مطابقة نظامية" : "Verified"}</span>
+              </div>
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 text-center">
+                <span className="block text-blue-400 font-bold mb-1">✓ {isArabic ? "5 صور للمركبة" : "5 Car Photos"}</span>
+                <span className="text-slate-400 text-[11px]">{isArabic ? "توثيق شامل" : "Full Angles"}</span>
+              </div>
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 text-center">
+                <span className="block text-blue-400 font-bold mb-1">✓ {isArabic ? "قراءة العداد" : "Mileage (KM)"}</span>
+                <span className="text-slate-400 text-[11px]">{isArabic ? "تسجيل دقيق" : "Recorded"}</span>
+              </div>
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 text-center">
+                <span className="block text-blue-400 font-bold mb-1">✓ {isArabic ? "مبلغ الإصلاح" : "Approved Est."}</span>
+                <span className="text-slate-400 text-[11px]">{isArabic ? "تسعيرة معتمدة" : "Official Quote"}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Paint Brands Showcase */}
+      <section className="mb-24">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <span className="text-xs font-bold text-shop-gold uppercase tracking-wider bg-shop-gold/10 px-3 py-1 rounded-full border border-shop-gold/20 inline-block">
+            {isArabic ? "مواد الطلاء المعتمدة" : "Paint & Coatings"}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-3 mb-2">
+            {isArabic ? siteConfig.paintBrands.titleAr : siteConfig.paintBrands.titleEn}
+          </h2>
+          <p className="text-xs sm:text-sm text-shop-muted">
+            {isArabic ? siteConfig.paintBrands.topCoatAr : siteConfig.paintBrands.topCoatEn}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {(isArabic ? siteConfig.paintBrands.brandsAr : siteConfig.paintBrands.brandsEn).map((brand, bIdx) => (
+            <div
+              key={bIdx}
+              className="p-4 rounded-2xl bg-shop-card border border-shop-border text-center flex flex-col items-center justify-center gap-1.5 glossy-panel"
+            >
+              <div className="w-8 h-8 rounded-full bg-shop-gold/10 text-shop-gold flex items-center justify-center font-bold text-xs">
+                ★
+              </div>
+              <span className="text-xs sm:text-sm font-bold text-white">{brand}</span>
+            </div>
+          ))}
         </div>
       </section>
 

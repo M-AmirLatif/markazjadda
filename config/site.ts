@@ -50,6 +50,8 @@ export interface GalleryItem {
 
 export interface WorkerMember {
   id: string;
+  nameAr: string;
+  nameEn: string;
   roleAr: string;
   roleEn: string;
   specialtyAr: string;
@@ -82,12 +84,12 @@ export const OWNER_TODO_CHECKLIST = {
     enabled: false,
     todoNote: "TODO: Confirm whether Polishing & Detailing (تلميع وتجديد) is officially offered alongside the 4 sign services",
   },
-  // 3. Operating Hours: Confirm exact schedule
+  // 3. Operating Hours: Confirmed by owner
   operatingHours: {
-    enabled: false,
-    todoNote: "TODO: Confirm exact opening & closing hours with shop owner",
-    suggestedAr: "السبت – الخميس: 8:00 صباحاً – 10:00 مساءً | الجمعة: 4:00 عصراً – 10:00 مساءً",
-    suggestedEn: "Saturday – Thursday: 8:00 AM – 10:00 PM | Friday: 4:00 PM – 10:00 PM",
+    enabled: true,
+    note: "Confirmed by owner: 9:00 AM – 10:00 PM (Sat–Thu), Friday after Asr (~5:00 PM – 10:00 PM)",
+    scheduleAr: "السبت – الخميس: 9:00 صباحاً – 10:00 مساءً | الجمعة: بعد العصر (5:00 مساءً – 10:00 مساءً)",
+    scheduleEn: "Saturday – Thursday: 9:00 AM – 10:00 PM | Friday: 5:00 PM – 10:00 PM (After Asr upon appointment)",
   },
   // 4. Statistics: Confirmed experience, warranty and starting price
   statistics: {
@@ -101,10 +103,18 @@ export const OWNER_TODO_CHECKLIST = {
     warrantyDuration: "2 years",
     warrantyDurationNote: "Confirmed by owner: 2-year warranty on oven-baked paint against peeling and fading",
   },
-  // 5. Payment Methods
+  // 5. Payment Methods: Confirmed by owner
   paymentMethods: {
-    enabled: false,
-    todoNote: "TODO: Confirm Mada POS, Visa/Mastercard, or Cash only with management",
+    enabled: true,
+    methods: ["Shabka POS", "Mada", "Bank Transfer (SNB AlAhli)", "Cash", "Apple Pay"],
+    note: "Confirmed by owner: Shabka (Mada / POS), Bank Transfer to SNB AlAhli, and Cash are accepted",
+  },
+  // 6. Accident Repair Government Permit: Confirmed by owner
+  accidentPermit: {
+    enabled: true,
+    portal: "Ertah / Moroor / Najm",
+    crNumber: "7040610946",
+    note: "Official vehicle repair permit supported with car plate, 5 inspection photos, mileage, and approved estimate",
   },
   // 6. Booth Origin/Make
   equipmentDetails: {
@@ -158,8 +168,43 @@ export const siteConfig = {
     googleMapsEmbedIframe: "https://www.google.com/maps?q=C7V9%2BP79%2C+Prince+Abdulmajeed%2C+Jeddah+22431&output=embed",
   },
   hours: {
-    displayAr: "يرجى الاتصال أو التواصل عبر واتساب لمعرفة أوقات العمل الحالية",
-    displayEn: "Call or WhatsApp to confirm current operating hours",
+    displayAr: "السبت – الخميس: 9:00 صباحاً – 10:00 مساءً | الجمعة: بعد العصر (5:00 مساءً – 10:00 مساءً)",
+    displayEn: "Saturday – Thursday: 9:00 AM – 10:00 PM | Friday: 5:00 PM – 10:00 PM (After Asr upon appointment)",
+    weekdaysAr: "السبت – الخميس: 9:00 ص – 10:00 م",
+    weekdaysEn: "Saturday – Thursday: 9:00 AM – 10:00 PM",
+    fridayAr: "الجمعة: بعد صلاة العصر (5:00 م – 10:00 م)",
+    fridayEn: "Friday: 5:00 PM – 10:00 PM (After Asr)",
+  },
+  legal: {
+    crNumber: "7040610946",
+    crLabelAr: "السجل التجاري: 7040610946",
+    crLabelEn: "CR No: 7040610946",
+    ownerNameAr: "م. شهباز مجيد",
+    ownerNameEn: "M. Shahbaz Majeed",
+    registeredAddressAr: "JJJA2288, 2288 6202 ,2 الوزيرية، حي الجوهرة، جدة 22416، المملكة العربية السعودية",
+    registeredAddressEn: "JJJA2288, 2288 6202 ,2 Al Waziriyah, Al Jawharah District, Jeddah 22416, Saudi Arabia",
+  },
+  payments: {
+    methodsAr: ["شبكة (Shabka POS)", "مدى (Mada)", "تحويل بنكي الأهلي (SNB)", "نقداً (Cash)", "Apple Pay"],
+    methodsEn: ["Shabka POS", "Mada", "Bank Transfer (SNB AlAhli)", "Cash", "Apple Pay"],
+    bankNameAr: "البنك الأهلي السعودي (SNB)",
+    bankNameEn: "Saudi National Bank (SNB)",
+  },
+  accidentPermit: {
+    titleAr: "إصلاح الحوادث بموجب إذن إصلاح رسمي (نجم / المرور / ارتح)",
+    titleEn: "Certified Accident Repairs Under Official Government Permit (Najm / Moroor / Ertah)",
+    platformAr: "منصة إذن إصلاح المركبات الرسمية (ارتح / نجم / المرور)",
+    platformEn: "Official Vehicle Repair Permit System (Ertah / Najm / Moroor)",
+    descAr: "نستقبل السيارات المتضررة بموجب ورقة وإذن إصلاح رسمي صادر من المرور أو نجم، مع مطابقة وتوثيق رقم اللوحة، 5 صور للسيارة، قراءة العداد، ومبلغ وتكاليف الإصلاح المعتمدة.",
+    descEn: "Accredited for vehicle collision repair with official repair permits from Moroor and Najm (Ertah portal), featuring comprehensive case documentation (car plate, 5 vehicle inspection photos, odometer mileage, and approved repair invoice).",
+  },
+  paintBrands: {
+    titleAr: "أشهر ماركات دهانات وبوية السيارات المعتمدة عالمياً",
+    titleEn: "World-Renowned Automotive Paint & Refinish Brands",
+    brandsAr: ["كابسي (Kapci Coatings)", "سيكنز (Sikkens)", "بي بي جي (PPG Automotive)", "ستاندوكس (Standox)", "ناشيونال (National Paints)"],
+    brandsEn: ["Kapci Coatings", "Sikkens Refinish", "PPG Automotive", "Standox", "National Paints"],
+    topCoatAr: "ورنيش كريستالي 2K عالي الصلابة وروغن فائق اللمعان وحماية تدوم سنتين",
+    topCoatEn: "2K High-Solid Crystal Clear Coat & High-Gloss Rogan Finish with 2-Year Warranty",
   },
   stats: {
     ratingValue: 4.1,
@@ -318,15 +363,17 @@ export const siteConfig = {
   team: [
     {
       id: "worker-denting",
-      roleAr: "فني سمكرة وتعديل صدمات الهيكل",
+      nameAr: "المعلم ريحان ياسين",
+      nameEn: "Master Rehan Yaseen",
+      roleAr: "كبير فنيي السمكرة وتعديل صدمات الهيكل",
       roleEn: "Senior Body & Dent Repair Craftsman",
       specialtyAr: "سمكرة وبوية وتعديل الصدمات والشاسيه بدقة متناهية",
       specialtyEn: "Auto body straightening, dent repair & chassis restoration",
       experienceYears: 5,
       experienceAr: "5 سنوات خبرة معتمدة",
       experienceEn: "5 Years Hands-on Experience",
-      bioAr: "يمتلك خبرة تمتد لـ 5 سنوات في سمكرة وتعديل صدمات مختلف أنواع السيارات بدقة متناهية، وإصلاح الشاسيه والصاج وسحب الضربات وإرجاع أبعاد وفواصل الوكالة الأصلية.",
-      bioEn: "Specializes in precision auto body repair and chassis realignment with 5 years of proven hands-on experience, restoring factory body lines and tolerances on all passenger cars and SUVs.",
+      bioAr: "المعلم ريحان ياسين يمتلك خبرة تمتد لـ 5 سنوات في سمكرة وتعديل صدمات مختلف أنواع السيارات بدقة متناهية، وإصلاح الشاسيه والصاج وسحب الضربات وإرجاع أبعاد وفواصل الوكالة الأصلية.",
+      bioEn: "Master Rehan Yaseen specializes in precision auto body repair and chassis realignment with 5 years of proven hands-on experience, restoring factory body lines and tolerances on all passenger cars and SUVs.",
       image: "/assets/workers/worker-dent-primary.webp",
       imageThumb: "/assets/workers/worker-dent-primary-400.webp",
       secondaryImage: "/assets/workers/worker-dent-standing.webp",
@@ -346,15 +393,17 @@ export const siteConfig = {
     },
     {
       id: "worker-paint-rogan",
-      roleAr: "فني دهان بوية فرن وروغن وتلميع السيارات",
+      nameAr: "المعلم شبير أحمد",
+      nameEn: "Master Shabbir Ahmad",
+      roleAr: "أخصائي دهان بوية الفرن وروغن السيارات",
       roleEn: "Automotive Paint, Oven Coating & Rogan Specialist",
       specialtyAr: "دهان بوية فرن، رش طبقات الحماية، وروغن وتلميع السيارات",
       specialtyEn: "Oven-baked spray painting, protective coatings, Rogan & high-gloss finishing",
       experienceYears: 5,
       experienceAr: "5 سنوات خبرة متخصصة",
       experienceEn: "5 Years Dedicated Experience",
-      bioAr: "متخصص في دهان وبوية الفرن وروغن السيارات بخبرة 5 سنوات، يتقن مطابقة الألوان بالكمبيوتر ورش طبقات البرايمر والورنيش الكريستالي داخل كبينة بوية الفرن المعزولة لضمان أعلى بريق وحماية تدوم لسنوات.",
-      bioEn: "Automotive paint and 'Rogan' coating specialist with 5 years of dedicated craftsmanship, mastering computerized color formulation, primer and clear coat application inside the sealed oven baking booth for a long-lasting showroom gloss.",
+      bioAr: "المعلم شبير أحمد متخصص في دهان وبوية الفرن وروغن السيارات بخبرة 5 سنوات، يتقن مطابقة الألوان بالكمبيوتر بمواد كابسي وسيكنز وبي بي جي، والرش داخل كبينة بوية الفرن المعزولة لضمان أعلى بريق وحماية تدوم لسنوات مع ضمان سنتين.",
+      bioEn: "Master Shabbir Ahmad is an automotive paint and 'Rogan' coating specialist with 5 years of dedicated craftsmanship, mastering computerized color formulation using Kapci, PPG & Sikkens inside the sealed oven booth for a 2-year guaranteed showroom gloss.",
       image: "/assets/workers/worker-paint-primary.webp",
       imageThumb: "/assets/workers/worker-paint-primary-400.webp",
       secondaryImage: "/assets/workers/worker-paint-car.webp",
@@ -373,6 +422,17 @@ export const siteConfig = {
       ]
     }
   ] as WorkerMember[],
+  supervisor: {
+    nameAr: "م. شهباز مجيد",
+    nameEn: "M. Shahbaz Majeed",
+    roleAr: "صاحب الورشة والمشرف العام",
+    roleEn: "Workshop Owner & Managing Supervisor",
+    phone: "+966 59 294 7255",
+    phoneRaw: "+966592947255",
+    experienceYears: 5,
+    bioAr: "يشرف م. شهباز مجيد مباشرة على جودة العمليات الفنية بالورشة، وتطبيق اشتراطات إذن الإصلاح الرسمي والسلامة، والتأكد من مطابقة أعمال السمكرة وبوية الفرن لأعلى المقاييس قبل تسليم السيارة للعميل.",
+    bioEn: "M. Shahbaz Majeed directly oversees shop technical quality, official vehicle repair permit compliance, and ensures all denting and oven paint finishes meet rigorous standards prior to customer delivery.",
+  },
   reviews: [
     {
       id: "rev-1",
@@ -418,8 +478,20 @@ export const siteConfig = {
     {
       qAr: "من يشرف على سمكرة ودهان وروغن سيارتي في مركز جدة؟",
       qEn: "Who oversees the dent repair, painting, and Rogan work on my car?",
-      aAr: "يشرف على سيارتك فنيان متمرسان؛ الأول متخصص في سمكرة وتعديل صدمات الهيكل والشاسيه بخبرة 5 سنوات، والثاني متخصص في رش بوية الفرن وروغن وتلميع وحماية طلاء السيارات بخبرة 5 سنوات، وكلاهما يمتلكان مهارة عالية ودقة متناهية لضمان أفضل نتيجة.",
-      aEn: "Your car is handled by two dedicated specialists: our senior body repair craftsman with 5 years experience in denting and chassis alignment, and our automotive paint and Rogan coating specialist with 5 years experience in oven spray painting and high-gloss finishing."
+      aAr: "يشرف على سيارتك طاقم فني محترف: المعلم ريحان ياسين (كبير فنيي السمكرة وتعديل صدمات الهيكل والشاسيه بخبرة 5 سنوات)، والمعلم شبير أحمد (أخصائي رش بوية الفرن وروغن وتلميع السيارات بخبرة 5 سنوات)، وذلك تحت الإشراف والمتابعة المباشرة من صاحب الورشة م. شهباز مجيد لضمان مطابقة أعلى معايير الجودة.",
+      aEn: "Your car is repaired by master craftsmen: Master Rehan Yaseen (Senior Dent & Chassis Realignment Craftsman with 5 years experience) and Master Shabbir Ahmad (Automotive Oven Paint & Rogan Specialist with 5 years experience), under the direct quality supervision of workshop owner M. Shahbaz Majeed."
+    },
+    {
+      qAr: "ما هي طرق الدفع المقبولة لديكم؟",
+      qEn: "What payment methods do you accept at Markaz Jadda?",
+      aAr: "نوفر وسائل دفع متعددة ومرنة تناسب جميع العملاء: الشبكة وأجهزة نقاط البيع (مدى Mada)، الدفع عبر Apple Pay والبطاقات البنكية، التحويل البنكي المباشر لحساب البنك الأهلي السعودي (SNB)، بالإضافة إلى الدفع النقدي (كاش).",
+      aEn: "We accept flexible payment methods: Shabka POS, Mada cards, Apple Pay, direct bank transfer to Saudi National Bank (SNB), and Cash."
+    },
+    {
+      qAr: "هل تستقبلون سيارات الحوادث بموجب إذن إصلاح رسمي (نجم / المرور / ارتح)؟",
+      qEn: "Do you accept accident repair cases under official government repair permits?",
+      aAr: "نعم، نستقبل المركبات المتضررة بموجب ورقة وإذن إصلاح رسمي صادر عبر نظام المرور أو نجم (منصة ارتح الحكومية)، مع استيفاء كافة متطلبات التوثيق النظامية: رقم اللوحة، قراءة العداد (كم)، 5 صور شاملة لمحيط وأضرار المركبة، وإصدار الفاتورة المعتمدة.",
+      aEn: "Yes, we accept collision vehicles with official repair permits issued through Moroor or Najm (Ertah government portal), fulfilling all regulatory documentation: vehicle license plate, odometer mileage, 5 comprehensive damage photos, and certified repair invoicing."
     },
     {
       qAr: "كم تبلغ أسعار السمكرة ورش بوية الفرن لديكم؟",
@@ -464,10 +536,10 @@ export const siteConfig = {
       aEn: "We welcome various vehicle makes and models: Toyota, Hyundai, Kia, Nissan, Ford, GMC, Chevrolet, Chinese brands, as well as American and European vehicles."
     },
     {
-      qAr: "كيف يمكنني معرفة أوقات العمل الحالية أو حجز موعد؟",
-      qEn: "How can I confirm operating hours or schedule a visit?",
-      aAr: "يمكنك الاتصال مباشرة أو إرسال رسالة واتساب على الرقم 0509025410 لتأكيد الأوقات ومناسبة الحضور في أي وقت.",
-      aEn: "You can call directly or send a WhatsApp message to +966509025410 to confirm current operating hours and coordinate your visit anytime."
+      qAr: "ما هي أوقات العمل الرسمية في ورشة مركز جدة؟",
+      qEn: "What are your official operating hours at Markaz Jadda?",
+      aAr: "نستقبلكم من السبت إلى الخميس من الساعة 9:00 صباحاً حتى 10:00 مساءً، ويوم الجمعة بعد صلاة العصر من 5:00 مساءً حتى 10:00 مساءً (عند التنسيق أو حجز موعد). يمكنك الاتصال مباشرة أو التواصل عبر واتساب على 0509025410.",
+      aEn: "We welcome you Saturday through Thursday from 9:00 AM to 10:00 PM, and on Friday after Asr prayer from 5:00 PM to 10:00 PM (upon appointment). You can also call or message us via WhatsApp at +966509025410 anytime."
     }
   ],
   gallery: [
@@ -810,6 +882,26 @@ export const siteConfig = {
       category: "dent_repair",
       src: "/assets/videos/video_20.mp4",
       poster: "/assets/posters/video_20.webp",
+      featured: true
+    },
+    {
+      id: "vid-21-red-booth-spray",
+      type: "video",
+      titleAr: "رش بوية فرن ميتاليك أحمر وطبقة اللمعان داخل كبينة البوية المعزولة",
+      titleEn: "Candy Red Metallic Oven Paint & Crystal Clear Coat Application in Sealed Booth",
+      category: "oven_paint",
+      src: "/assets/videos/video_21.mp4",
+      poster: "/assets/posters/video_21.webp",
+      featured: true
+    },
+    {
+      id: "vid-22-red-showroom-finish",
+      type: "video",
+      titleAr: "استعراض بريق ولمعان البوية والروغن الكريستالي بعد اكتمال التجفيف بالفرن",
+      titleEn: "Showroom Mirror Finish & Rogan Coating Inspection Post-Oven Curing",
+      category: "oven_paint",
+      src: "/assets/videos/video_22.mp4",
+      poster: "/assets/posters/video_22.webp",
       featured: true
     },
     {
