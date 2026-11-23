@@ -2,6 +2,7 @@ import React from "react";
 import { getDictionary, isRtl } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
 import { MapPin, Phone, MessageCircle, Clock, ExternalLink, Navigation } from "lucide-react";
+import { ServiceInquiryForm } from "@/components/ServiceInquiryForm";
 
 export default function ContactPage({ params }: { params: { locale: string } }) {
   const { locale } = params;
@@ -168,6 +169,11 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
             <span>Plus Code: {siteConfig.location.plusCode} (Jeddah)</span>
           </div>
         </div>
+      </div>
+
+      {/* Direct Service Selection & Instant WhatsApp Consultation */}
+      <div className="mb-12">
+        <ServiceInquiryForm locale={locale} />
       </div>
     </div>
   );

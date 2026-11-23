@@ -2,6 +2,7 @@ import React from "react";
 import { getDictionary, isRtl } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
 import { Wrench, PaintBucket, Sparkles, Cog, Zap, MessageCircle, CheckCircle2, ArrowRight, ArrowLeft, ShieldCheck, Tag, Award } from "lucide-react";
+import { ServiceInquiryForm } from "@/components/ServiceInquiryForm";
 
 const serviceIcons: Record<string, React.ReactNode> = {
   Wrench: <Wrench className="w-8 h-8 text-shop-gold" />,
@@ -284,6 +285,11 @@ export default function ServicesPage({ params }: { params: { locale: string } })
             </section>
           );
         })}
+      </div>
+
+      {/* Interactive Service Inquiry & WhatsApp Estimator Form */}
+      <div className="mt-20">
+        <ServiceInquiryForm locale={locale} />
       </div>
     </div>
   );
