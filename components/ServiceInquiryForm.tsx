@@ -162,49 +162,34 @@ export const ServiceInquiryForm: React.FC<ServiceInquiryFormProps> = ({
         ? "الفترة المسائية (5:00 م – 10:00 م)"
         : "Evening shift (5:00 PM – 10:00 PM)";
 
-    // Build the formatted WhatsApp message
+    // Build clean, plain-text WhatsApp message (no emojis/markdown clutter)
     const formattedMessage = isArabic
-      ? `🌟 *طلب خدمة واستفسار صيانة - مركز جدة* 🌟\n` +
-        `-----------------------------------------\n` +
-        `👤 *اسم العميل:* ${customerName.trim() || "عميل كريم"}\n` +
-        `📱 *رقم الجوال:* ${customerPhone.trim()}\n\n` +
-        `🚗 *بيانات المركبة:*\n` +
-        `• نوع وموديل السيارة: ${carMakeModel.trim()}\n` +
-        (carYear.trim() ? `• سنة الصنع / الموديل: ${carYear.trim()}\n` : "") +
-        (damageArea.trim() ? `• مكان الضرر / الصدمة: ${damageArea.trim()}\n\n` : `\n`) +
-        `🛠️ *الخدمات المطلوبة:*\n` +
+      ? `طلب خدمة صيانة - مركز جدة\n\n` +
+        `الاسم: ${customerName.trim() || "عميل"}\n` +
+        `الجوال: ${customerPhone.trim()}\n\n` +
+        `بيانات السيارة:\n` +
+        `- النوع والموديل: ${carMakeModel.trim()}\n` +
+        (carYear.trim() ? `- سنة الصنع: ${carYear.trim()}\n` : "") +
+        (damageArea.trim() ? `- مكان الصدمة: ${damageArea.trim()}\n\n` : `\n`) +
+        `الخدمات المطلوبة:\n` +
         `${servicesText}\n\n` +
-        `📋 *حالة إذن الإصلاح الحكومي:*\n` +
-        `• ${permitStatusText}\n\n` +
-        `⏰ *الوقت المفضل للحضور:*\n` +
-        `• ${preferredTimeText}\n\n` +
-        (notes.trim()
-          ? `📝 *ملاحظات إضافية:*\n• ${notes.trim()}\n\n`
-          : "") +
-        `📸 *(ملاحظة: سأقوم بإرفاق صور مكان الصدمة في المحادثة لتقدير التكلفة ومناقشة تفاصيل الإصلاح فوراً)*\n` +
-        `-----------------------------------------\n` +
-        `*مركز جدة لصيانة وسمكرة وبوية فرن السيارات*\n` +
-        `حي الجوهرة / الوزيرية، جدة · س.ت: 7040610946`
-      : `🌟 *Service Inquiry & Repair Request - Markaz Jadda* 🌟\n` +
-        `-----------------------------------------\n` +
-        `👤 *Client Name:* ${customerName.trim() || "Customer"}\n` +
-        `📱 *Phone:* ${customerPhone.trim()}\n\n` +
-        `🚗 *Vehicle Information:*\n` +
-        `• Make & Model: ${carMakeModel.trim()}\n` +
-        (carYear.trim() ? `• Year: ${carYear.trim()}\n` : "") +
-        (damageArea.trim() ? `• Damage Area: ${damageArea.trim()}\n\n` : `\n`) +
-        `🛠️ *Requested Services:*\n` +
+        `إذن الإصلاح: ${permitStatusText}\n` +
+        `الوقت المفضل: ${preferredTimeText}\n` +
+        (notes.trim() ? `ملاحظات: ${notes.trim()}\n` : "") +
+        `\nسأقوم بإرفاق صور السيارة هنا للتقييم والتسعير.`
+      : `Service Inquiry - Markaz Jadda\n\n` +
+        `Client: ${customerName.trim() || "Customer"}\n` +
+        `Phone: ${customerPhone.trim()}\n\n` +
+        `Vehicle Details:\n` +
+        `- Make & Model: ${carMakeModel.trim()}\n` +
+        (carYear.trim() ? `- Year: ${carYear.trim()}\n` : "") +
+        (damageArea.trim() ? `- Damage Area: ${damageArea.trim()}\n\n` : `\n`) +
+        `Requested Services:\n` +
         `${servicesText}\n\n` +
-        `📋 *Official Repair Permit:*\n` +
-        `• ${permitStatusText}\n\n` +
-        `⏰ *Preferred Time:* ${preferredTimeText}\n\n` +
-        (notes.trim()
-          ? `📝 *Additional Notes:*\n• ${notes.trim()}\n\n`
-          : "") +
-        `📸 *(Note: I will attach photos of the car damage directly in this chat for assessment)*\n` +
-        `-----------------------------------------\n` +
-        `*Markaz Jadda Auto Body, Dent Repair & Oven Paint*\n` +
-        `Al Jawharah / Al Waziriyah, Jeddah · CR: 7040610946`;
+        `Repair Permit: ${permitStatusText}\n` +
+        `Preferred Time: ${preferredTimeText}\n` +
+        (notes.trim() ? `Notes: ${notes.trim()}\n` : "") +
+        `\nI will send photos of the car damage here for assessment.`;
 
     const waUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
       formattedMessage
