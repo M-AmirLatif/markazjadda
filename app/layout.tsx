@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -73,6 +74,7 @@ export default function RootLayout({
         <link rel="preload" as="image" href="/assets/posters/video_18.webp" fetchPriority="high" />
       </head>
       <body className="bg-shop-dark text-slate-100 antialiased selection:bg-shop-gold selection:text-neutral-950">
+        <GoogleAnalytics />
         {children}
       </body>
     </html>
