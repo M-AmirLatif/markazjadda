@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://markazjadda.com/sitemap.xml",
+    sitemap: "https://www.markazjeddah.site/sitemap.xml",
   };
 }

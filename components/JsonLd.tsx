@@ -14,12 +14,12 @@ export const JsonLd: React.FC<JsonLdProps> = ({ locale }) => {
     "name": isArabic ? siteConfig.name.ar : siteConfig.name.en,
     "alternateName": isArabic ? siteConfig.name.en : siteConfig.name.ar,
     "description": isArabic ? siteConfig.tagline.ar : siteConfig.tagline.en,
-    "url": "https://markazjadda.com", // Canonical placeholder
+    "url": "https://www.markazjeddah.site", // Canonical placeholder
     "telephone": siteConfig.contact.phoneRaw,
     "priceRange": "$$",
     "image": [
-      "https://markazjadda.com/assets/images/frontimg.webp",
-      "https://markazjadda.com/assets/images/6ad67255-42f1-45ff-badb-6edb019e3035.webp"
+      "https://www.markazjeddah.site/assets/images/frontimg.webp",
+      "https://www.markazjeddah.site/assets/images/6ad67255-42f1-45ff-badb-6edb019e3035.webp"
     ],
     "address": {
       "@type": "PostalAddress",

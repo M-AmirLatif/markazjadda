@@ -9,7 +9,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://markazjadda.com"),
+  metadataBase: new URL("https://www.markazjeddah.site"),
   title: {
     template: "%s | مركز جدة - Markaz Jadda",
     default: "مركز جدة | ورشة سمكرة وبوية فرن وصيانة سيارات بجدة",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "مركز جدة | ورشة سمكرة وبوية فرن وصيانة سيارات",
     description: "سمكرة متقنة، بوية فرن، وميكانيكا وكهرباء سيارات بجدة.",
-    url: "https://markazjadda.com",
+    url: "https://www.markazjeddah.site",
     siteName: "مركز جدة - Markaz Jadda",
     images: [
       {
