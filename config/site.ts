@@ -241,7 +241,7 @@ export const siteConfig = {
     facebook: "",
   },
   analytics: {
-    googleAnalyticsId: "",
+    googleAnalyticsId: "GTM-TXMLX45L",
   },
   // The 4 verified services shown on the physical shop sign
   services: [
