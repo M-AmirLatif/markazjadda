@@ -133,7 +133,7 @@ export const ServiceInquiryForm: React.FC<ServiceInquiryFormProps> = ({
         const found = AVAILABLE_SERVICES.find((s) => s.id === id);
         return found ? (isArabic ? found.labelAr : found.labelEn) : id;
       })
-      .map((label, idx) => `  ${idx + 1}. ${label}`)
+      .map((label, idx) => (isArabic ? `(${idx + 1}) ${label}` : `${idx + 1}. ${label}`))
       .join("\n");
 
     const permitStatusText =
@@ -168,9 +168,9 @@ export const ServiceInquiryForm: React.FC<ServiceInquiryFormProps> = ({
         `الاسم: ${customerName.trim() || "عميل"}\n` +
         `الجوال: ${customerPhone.trim()}\n\n` +
         `بيانات السيارة:\n` +
-        `- النوع والموديل: ${carMakeModel.trim()}\n` +
-        (carYear.trim() ? `- سنة الصنع: ${carYear.trim()}\n` : "") +
-        (damageArea.trim() ? `- مكان الصدمة: ${damageArea.trim()}\n\n` : `\n`) +
+        `النوع والموديل: ${carMakeModel.trim()}\n` +
+        (carYear.trim() ? `سنة الصنع: ${carYear.trim()}\n` : "") +
+        (damageArea.trim() ? `مكان الصدمة: ${damageArea.trim()}\n\n` : `\n`) +
         `الخدمات المطلوبة:\n` +
         `${servicesText}\n\n` +
         `إذن الإصلاح: ${permitStatusText}\n` +
