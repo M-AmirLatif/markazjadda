@@ -144,12 +144,12 @@ export default function ServicesPage({ params }: { params: { locale: string } })
             <section
               key={svc.id}
               id={svc.slug}
-              className={`p-6 sm:p-10 rounded-3xl bg-shop-card border border-shop-border glossy-panel scroll-mt-28 flex flex-col ${
+              className={`p-5 sm:p-10 rounded-3xl bg-shop-card border border-shop-border glossy-panel scroll-mt-28 flex flex-col ${
                 isEven ? "lg:flex-row-reverse" : "lg:flex-row"
-              } gap-10 lg:gap-14 items-center`}
+              } gap-8 lg:gap-14 items-center overflow-hidden`}
             >
               {/* Text side */}
-              <div className="flex-1 space-y-6">
+              <div className="w-full lg:flex-1 min-w-0 space-y-6">
                 <div className="flex items-center gap-3">
                   <div className="w-14 h-14 rounded-2xl bg-shop-charcoal border border-shop-border flex items-center justify-center shrink-0">
                     {serviceIcons[svc.icon] || <Wrench className="w-7 h-7 text-shop-gold" />}
@@ -222,7 +222,7 @@ export default function ServicesPage({ params }: { params: { locale: string } })
                       className="w-12 h-12 rounded-xl object-cover object-center border border-shop-gold/40 shrink-0"
                     />
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[10px] font-bold text-shop-gold bg-shop-gold/10 px-2 py-0.5 rounded-md border border-shop-gold/20">
                           {isArabic ? assignedSpecialist.experienceAr : assignedSpecialist.experienceEn}
                         </span>
@@ -230,13 +230,13 @@ export default function ServicesPage({ params }: { params: { locale: string } })
                           {isArabic ? "• إشراف وتنفيذ مباشر" : "• Direct Execution"}
                         </span>
                       </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-white truncate mt-0.5">
+                      <h4 className="text-xs sm:text-sm font-bold text-white leading-snug mt-1">
                         {isArabic ? assignedSpecialist.nameAr : assignedSpecialist.nameEn}
                         <span className="text-shop-gold text-xs ms-1.5 font-normal">
                           ({isArabic ? assignedSpecialist.roleAr : assignedSpecialist.roleEn})
                         </span>
                       </h4>
-                      <p className="text-[11px] text-shop-muted truncate">
+                      <p className="text-[11px] text-shop-muted leading-snug mt-0.5">
                         {isArabic ? assignedSpecialist.specialtyAr : assignedSpecialist.specialtyEn}
                       </p>
                     </div>

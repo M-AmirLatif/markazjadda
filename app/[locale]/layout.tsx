@@ -30,7 +30,7 @@ export default function LocaleLayout({
     <div
       lang={locale}
       dir={rtl ? "rtl" : "ltr"}
-      className={`min-h-screen flex flex-col font-sans ${rtl ? "font-arabic" : "font-english"}`}
+      className={`min-h-screen flex flex-col overflow-x-hidden font-sans ${rtl ? "font-arabic" : "font-english"}`}
     >
       <JsonLd locale={locale} />
       <Header locale={locale} dict={dict} />
