@@ -158,7 +158,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
         <div className="lg:col-span-7 h-[550px] rounded-3xl overflow-hidden bg-shop-card border border-shop-border shadow-2xl relative">
           <iframe
             src={siteConfig.location.googleMapsEmbedIframe}
-            title="Markaz Jadda Location"
+            title="Markaz Jeddah Location"
             className="w-full h-full border-0 filter grayscale-[20%] contrast-[1.1]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

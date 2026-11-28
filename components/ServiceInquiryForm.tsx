@@ -177,7 +177,7 @@ export const ServiceInquiryForm: React.FC<ServiceInquiryFormProps> = ({
         `الوقت المفضل: ${preferredTimeText}\n` +
         (notes.trim() ? `ملاحظات: ${notes.trim()}\n` : "") +
         `\nسأقوم بإرفاق صور السيارة هنا للتقييم والتسعير.`
-      : `Service Inquiry - Markaz Jadda\n\n` +
+      : `Service Inquiry - Markaz Jeddah\n\n` +
         `Client: ${customerName.trim() || "Customer"}\n` +
         `Phone: ${customerPhone.trim()}\n\n` +
         `Vehicle Details:\n` +

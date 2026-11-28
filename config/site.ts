@@ -132,9 +132,9 @@ export const OWNER_TODO_CHECKLIST = {
 export const siteConfig = {
   name: {
     ar: "مركز جدة",
-    en: "Markaz Jadda",
+    en: "Markaz Jeddah",
     fullAr: "مركز جدة لصيانة وسمكرة وبوية فرن السيارات",
-    fullEn: "Markaz Jadda Auto Body, Dent Repair & Oven Paint Shop",
+    fullEn: "Markaz Jeddah Auto Body, Dent Repair & Oven Paint Shop",
   },
   tagline: {
     ar: "سمكرة متقنة، بوية فرن، وميكانيكا وكهرباء بإشراف فنيين متمرسين بجدة",
@@ -147,7 +147,7 @@ export const siteConfig = {
     whatsappUrl: "https://wa.me/966509025410",
     whatsappNumber: "966509025410",
     defaultWhatsAppMsgAr: "السلام عليكم، أود الاستفسار عن خدمات مركز جدة وإرسال صور الصدمة للاستفسار عن سيارتي.",
-    defaultWhatsAppMsgEn: "Hello Markaz Jadda, I would like to inquire about your repair services and send photos to ask about my car.",
+    defaultWhatsAppMsgEn: "Hello Markaz Jeddah, I would like to inquire about your repair services and send photos to ask about my car.",
   },
   location: {
     plusCode: "C7V9+P79",
@@ -255,7 +255,7 @@ export const siteConfig = {
       shortDescAr: "إصلاح ضربات وصدمات الشاسيه والهيكل بدقة متناهية وإعادة الأبعاد للمقاييس الأصلية.",
       shortDescEn: "Expert dent removal, chassis realignment, and collision damage restoration to factory specs.",
       descriptionAr: "نقدم في مركز جدة خدمة سمكرة احترافية لجميع أنواع السيارات الصغيرة والعائلية وسيارات الدفع الرباعي. نقوم بسحب الصدمات، تعديل الرفارف، الأبواب، الكبوت والشنطة، وإصلاح الشاسيه المتضرر مع الحفاظ على خطوط الهيكل الأصلية وانسيابيته.",
-      descriptionEn: "At Markaz Jadda, we deliver specialized auto body and dent repair for all passenger cars and SUVs. From minor parking dings to major collision realignment, our skilled craftsmen restore damaged body panels, doors, fenders, and chassis lines accurately.",
+      descriptionEn: "At Markaz Jeddah, we deliver specialized auto body and dent repair for all passenger cars and SUVs. From minor parking dings to major collision realignment, our skilled craftsmen restore damaged body panels, doors, fenders, and chassis lines accurately.",
       icon: "Wrench",
       badgeAr: "خدمة أساسية",
       badgeEn: "Core Service",
@@ -468,7 +468,7 @@ export const siteConfig = {
       dateAr: "مراجعة على جوجل",
       dateEn: "Google review",
       commentAr: "تجربة طيبة، التزام بالموعد وسرعة في الإنجاز. السعر معقول والسمكرة بدون تموجات واضحة. ورشة مركز جدة خيار ممتاز.",
-      commentEn: "Great experience, timely turnaround, and quick completion. Fair pricing and smooth dent repair with no visible ripples. Markaz Jadda is a reliable shop.",
+      commentEn: "Great experience, timely turnaround, and quick completion. Fair pricing and smooth dent repair with no visible ripples. Markaz Jeddah is a reliable shop.",
       verified: true,
       highlightAr: "التزام بالموعد وسرعة إنجاز",
       highlightEn: "Timely Delivery & Professionalism"
@@ -483,7 +483,7 @@ export const siteConfig = {
     },
     {
       qAr: "ما هي طرق الدفع المقبولة لديكم؟",
-      qEn: "What payment methods do you accept at Markaz Jadda?",
+      qEn: "What payment methods do you accept at Markaz Jeddah?",
       aAr: "نوفر وسائل دفع متعددة ومرنة تناسب جميع العملاء: الشبكة وأجهزة نقاط البيع (مدى Mada)، الدفع عبر Apple Pay والبطاقات البنكية، التحويل البنكي المباشر لحساب البنك الأهلي السعودي (SNB)، بالإضافة إلى الدفع النقدي (كاش).",
       aEn: "We accept flexible payment methods: Shabka POS, Mada cards, Apple Pay, direct bank transfer to Saudi National Bank (SNB), and Cash."
     },
@@ -495,7 +495,7 @@ export const siteConfig = {
     },
     {
       qAr: "كم تبلغ أسعار السمكرة ورش بوية الفرن لديكم؟",
-      qEn: "How much does dent repair and oven painting cost at Markaz Jadda?",
+      qEn: "How much does dent repair and oven painting cost at Markaz Jeddah?",
       aAr: "تبدأ أسعار السمكرة ورش بوية الفرن من حوالي 2,000 ريال، وتعتمد التكلفة الدقيقة على حالة ونظافة السيارة، نوع وموديل المركبة، وحجم وعمق الصدمة وعدد القطع المراد إصلاحها. يمكنك إرسال صور الصدمة عبر واتساب للحصول على استفسار سريع ومباشر.",
       aEn: "Denting and oven-baked painting starts from ~2,000 SAR. The exact price depends on your vehicle's condition, car make/model, damage depth, and the number of affected panels. Send photos via WhatsApp for an immediate consultation."
     },
@@ -531,13 +531,13 @@ export const siteConfig = {
     },
     {
       qAr: "ما هي أنواع وموديلات السيارات التي تستقبلونها في مركز جدة؟",
-      qEn: "What car makes and models do you service at Markaz Jadda?",
+      qEn: "What car makes and models do you service at Markaz Jeddah?",
       aAr: "نستقبل مختلف أنواع وموديلات المركبات (تويوتا، هونداي، كيا، نيسان، فورد، جي إم سي، شيفروليه، سيارات صينية، وسيارات أوروبية وأمريكية).",
       aEn: "We welcome various vehicle makes and models: Toyota, Hyundai, Kia, Nissan, Ford, GMC, Chevrolet, Chinese brands, as well as American and European vehicles."
     },
     {
       qAr: "ما هي أوقات العمل الرسمية في ورشة مركز جدة؟",
-      qEn: "What are your official operating hours at Markaz Jadda?",
+      qEn: "What are your official operating hours at Markaz Jeddah?",
       aAr: "نستقبلكم من السبت إلى الخميس من الساعة 9:00 صباحاً حتى 10:00 مساءً، ويوم الجمعة بعد صلاة العصر من 5:00 مساءً حتى 10:00 مساءً (عند التنسيق أو حجز موعد). يمكنك الاتصال مباشرة أو التواصل عبر واتساب على 0509025410.",
       aEn: "We welcome you Saturday through Thursday from 9:00 AM to 10:00 PM, and on Friday after Asr prayer from 5:00 PM to 10:00 PM (upon appointment). You can also call or message us via WhatsApp at +966509025410 anytime."
     }
@@ -548,7 +548,7 @@ export const siteConfig = {
       id: "img-front",
       type: "image",
       titleAr: "لوحة واجهة مركز جدة الرسمية (سمكرة، بوية فرن، ميكانيكي، كهربائي)",
-      titleEn: "Official Markaz Jadda Front Signboard (Body Repair, Oven Paint, Mechanic, Electrician)",
+      titleEn: "Official Markaz Jeddah Front Signboard (Body Repair, Oven Paint, Mechanic, Electrician)",
       category: "workshop",
       src: "/assets/images/frontimg.webp",
       aspect: "0.75",
@@ -778,7 +778,7 @@ export const siteConfig = {
       id: "img-entrance-elantra",
       type: "image",
       titleAr: "واجهة ومدخل ورشة مركز جدة واستقبال السيارات بالورشة",
-      titleEn: "Markaz Jadda Workshop Reception Under Official Signboard",
+      titleEn: "Markaz Jeddah Workshop Reception Under Official Signboard",
       category: "workshop",
       src: "/assets/images/baa4182a-e03a-4da8-958d-4e95ec2bc6b1.webp",
       aspect: "0.75",
@@ -908,7 +908,7 @@ export const siteConfig = {
       id: "img-worker-dent",
       type: "image",
       titleAr: "فني السمكرة وتعديل صدمات الهيكل بورشة مركز جدة (خبرة 5 سنوات)",
-      titleEn: "Senior Body & Dent Repair Craftsman at Markaz Jadda (5 Years Experience)",
+      titleEn: "Senior Body & Dent Repair Craftsman at Markaz Jeddah (5 Years Experience)",
       category: "workshop",
       src: "/assets/workers/worker-dent-primary.webp",
       aspect: "1.33",

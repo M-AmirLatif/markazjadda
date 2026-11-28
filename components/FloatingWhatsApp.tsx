@@ -73,7 +73,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ locale }) =>
         <a
           href={`tel:${siteConfig.contact.phoneRaw}`}
           className="flex items-center justify-center p-3 rounded-xl bg-shop-charcoal border border-shop-border active:border-shop-gold text-shop-gold"
-          aria-label="Call Markaz Jadda"
+          aria-label="Call Markaz Jeddah"
         >
           <Phone className="w-5 h-5" />
         </a>

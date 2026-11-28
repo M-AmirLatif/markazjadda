@@ -134,7 +134,7 @@ export default function ServicesPage({ params }: { params: { locale: string } })
 
           const prefilledMsg = isArabic
             ? `السلام عليكم، أرغب في حجز والاستفسار عن خدمة: "${svc.titleAr}" في مركز جدة.`
-            : `Hello Markaz Jadda, I want to book and inquire about: "${svc.titleEn}".`;
+            : `Hello Markaz Jeddah, I want to book and inquire about: "${svc.titleEn}".`;
           const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(prefilledMsg)}`;
 
           const isEven = index % 2 === 1;

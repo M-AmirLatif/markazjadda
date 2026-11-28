@@ -210,7 +210,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ items, locale, dict })
                     {isArabic ? selectedItem.titleAr : selectedItem.titleEn}
                   </h3>
                   <p className="text-xs text-shop-muted mt-0.5">
-                    {isArabic ? "توثيق حقيقي من ورشة مركز جدة" : "Authentic documentation from Markaz Jadda workshop"}
+                    {isArabic ? "توثيق حقيقي من ورشة مركز جدة" : "Authentic documentation from Markaz Jeddah workshop"}
                   </p>
                 </div>
 

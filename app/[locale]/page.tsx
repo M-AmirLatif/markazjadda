@@ -160,7 +160,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
                       alt={
                         isArabic
                           ? "واجهة ورشة مركز جدة الرسمية - سمكرة وبوية فرن وميكانيك وكهرباء"
-                          : "Official Markaz Jadda workshop storefront and signboard in Jeddah"
+                          : "Official Markaz Jeddah workshop storefront and signboard in Jeddah"
                       }
                       fetchPriority="high"
                       width={960}
@@ -372,7 +372,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
                     href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
                       isArabic
                         ? `السلام عليكم، أرغب في حجز خدمة: ${svc.titleAr}`
-                        : `Hello Markaz Jadda, I'd like to book: ${svc.titleEn}`
+                        : `Hello Markaz Jeddah, I'd like to book: ${svc.titleEn}`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -452,7 +452,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
               const whatsappConsultUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
                 isArabic
                   ? `السلام عليكم، أود استشارة ${name} (${role}) بخصوص سيارتي.`
-                  : `Hello Markaz Jadda, I want to consult ${name} (${role}) about my car.`
+                  : `Hello Markaz Jeddah, I want to consult ${name} (${role}) about my car.`
               )}`;
 
               return (

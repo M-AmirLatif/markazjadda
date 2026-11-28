@@ -31,7 +31,7 @@ export const Logo: React.FC<LogoProps> = ({ locale, className = "", size = "md" 
           مركز جدة
         </span>
         <span className="text-[9px] sm:text-[11px] font-semibold text-shop-muted tracking-wider uppercase font-english leading-none mt-1">
-          Markaz Jadda Auto Shop
+          Markaz Jeddah Auto Shop
         </span>
       </div>
     </Link>

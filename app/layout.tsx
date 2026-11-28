@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.markazjeddah.site"),
   title: {
-    template: "%s | مركز جدة - Markaz Jadda",
+    template: "%s | مركز جدة - Markaz Jeddah",
     default: "مركز جدة | ورشة سمكرة وبوية فرن وصيانة سيارات بجدة",
   },
   description: "مركز جدة لصيانة وسمكرة السيارات ورش بوية فرن، وميكانيكا وكهرباء بإشراف فنيين متمرسين بجدة.",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "مركز جدة | ورشة سمكرة وبوية فرن وصيانة سيارات",
     description: "سمكرة متقنة، بوية فرن، وميكانيكا وكهرباء سيارات بجدة.",
     url: "https://www.markazjeddah.site",
-    siteName: "مركز جدة - Markaz Jadda",
+    siteName: "مركز جدة - Markaz Jeddah",
     images: [
       {
         url: "/og-image.jpg",
@@ -52,13 +52,13 @@ export const metadata: Metadata = {
     "سمكرة وبوية جدة",
     "بوية فرن",
     "إصلاح صدمات السيارات",
-    "Markaz Jadda",
+    "Markaz Jeddah",
     "car dent repair Jeddah",
     "car painting Jeddah",
     "auto body shop Jeddah",
     "الفحص الدوري جدة"
   ],
-  authors: [{ name: "Markaz Jadda" }],
+  authors: [{ name: "Markaz Jeddah" }],
   robots: "index, follow",
 };
 

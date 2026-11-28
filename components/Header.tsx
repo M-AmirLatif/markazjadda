@@ -104,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
             <a
               href={`tel:${siteConfig.contact.phoneRaw}`}
               className="h-10 px-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-slate-200 hover:text-shop-gold transition-all flex items-center gap-2 text-xs font-bold whitespace-nowrap active:scale-95"
-              aria-label="Call Markaz Jadda"
+              aria-label="Call Markaz Jeddah"
             >
               <Phone className="w-3.5 h-3.5 text-shop-gold shrink-0" />
               <span className="phone-number ltr-number font-mono tracking-wide whitespace-nowrap">
@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
             <a
               href={`tel:${siteConfig.contact.phoneRaw}`}
               className="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-shop-gold flex items-center justify-center active:scale-95 transition-all"
-              aria-label="Call Markaz Jadda"
+              aria-label="Call Markaz Jeddah"
             >
               <Phone className="w-4 h-4" />
             </a>

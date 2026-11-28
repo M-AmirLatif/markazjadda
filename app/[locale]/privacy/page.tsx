@@ -34,7 +34,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
           <p>
             {isArabic
               ? "موقع مركز جدة مصمم كصفحات ثابتة بدون خادم (Frontend-Only Static Website). لا نقوم بجمع أو تسجيل بيانات زوار الموقع على خوادم أو قواعد بيانات خلفية على الإطلاق."
-              : "Markaz Jadda's website is built as a pure static frontend site. We do not store or collect user data on any server or database."}
+              : "Markaz Jeddah's website is built as a pure static frontend site. We do not store or collect user data on any server or database."}
           </p>
         </section>
 

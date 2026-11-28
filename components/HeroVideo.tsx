@@ -39,7 +39,7 @@ export const HeroVideo: React.FC<HeroVideoProps> = ({ poster, src, locale }) => 
       {/* High-priority Poster Image for immediate sub-second LCP */}
       <img
         src={poster}
-        alt="Markaz Jadda Workshop"
+        alt="Markaz Jeddah Workshop"
         fetchPriority="high"
         className="absolute inset-0 w-full h-full object-cover opacity-35 filter brightness-75 scale-105 pointer-events-none"
       />

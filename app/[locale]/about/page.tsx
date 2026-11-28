@@ -73,7 +73,7 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
                 {isArabic ? "اللافتة الرسمية المعتمدة" : "Official Signboard"}
               </span>
               <p className="text-white text-sm font-bold">
-                {isArabic ? "مركز جدة · سمكرة · بوية فرن · ميكانيكي · كهربائي" : "Markaz Jadda · Body Repair · Oven Paint · Mechanic · Electrical"}
+                {isArabic ? "مركز جدة · سمكرة · بوية فرن · ميكانيكي · كهربائي" : "Markaz Jeddah · Body Repair · Oven Paint · Mechanic · Electrical"}
               </p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
             const whatsappConsultUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
               isArabic
                 ? `السلام عليكم، أود استشارة ${name} (${role}) بخصوص سيارتي وإرسال الصور.`
-                : `Hello Markaz Jadda, I want to consult ${name} (${role}) regarding my car.`
+                : `Hello Markaz Jeddah, I want to consult ${name} (${role}) regarding my car.`
             )}`;
 
             return (

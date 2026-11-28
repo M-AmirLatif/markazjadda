@@ -12,7 +12,7 @@ export default function FaqPage({ params }: { params: { locale: string } }) {
   const whatsappInquireUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
     isArabic
       ? "السلام عليكم، لدي استفسار إضافي بخصوص خدمات مركز جدة."
-      : "Hello, I have an additional question about Markaz Jadda services."
+      : "Hello, I have an additional question about Markaz Jeddah services."
   )}`;
 
   return (
