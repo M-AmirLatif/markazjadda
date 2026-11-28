@@ -253,7 +253,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
       </section>
 
       {/* Trust & Official Accreditation Bar */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 mb-8">
         <div className="p-4 sm:p-6 rounded-2xl bg-neutral-900/90 border border-shop-gold/25 backdrop-blur-md flex flex-wrap items-center justify-between gap-4 text-xs">
           {/* Item 1: CR */}
           <div className="flex items-center gap-2">
