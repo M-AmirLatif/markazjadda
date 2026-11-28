@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { siteConfig } from "@/config/site";
-import { Menu, X, Phone, Calendar, ArrowRight, ArrowLeft } from "lucide-react";
+import { Menu, X, Phone, Calendar, ArrowRight, ArrowLeft, Home, Wrench, Images, ShieldCheck, MapPin, HelpCircle, Clock } from "lucide-react";
 
 interface HeaderProps {
   locale: string;
@@ -20,12 +20,12 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
   const isArabic = locale === "ar";
 
   const navLinks = [
-    { href: `/${locale}/`, label: dict.nav.home },
-    { href: `/${locale}/services/`, label: dict.nav.services },
-    { href: `/${locale}/gallery/`, label: dict.nav.gallery },
-    { href: `/${locale}/about/`, label: dict.nav.about },
-    { href: `/${locale}/contact/`, label: dict.nav.contact },
-    { href: `/${locale}/faq/`, label: dict.nav.faq },
+    { href: `/${locale}/`, label: dict.nav.home, icon: Home },
+    { href: `/${locale}/services/`, label: dict.nav.services, icon: Wrench },
+    { href: `/${locale}/gallery/`, label: dict.nav.gallery, icon: Images },
+    { href: `/${locale}/about/`, label: dict.nav.about, icon: ShieldCheck },
+    { href: `/${locale}/contact/`, label: dict.nav.contact, icon: MapPin },
+    { href: `/${locale}/faq/`, label: dict.nav.faq, icon: HelpCircle },
   ];
 
   // Eagerly prefetch all pages immediately when header mounts so transitions are instant (0ms)
@@ -67,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#0B0D12] border-b border-white/[0.08] shadow-lg shadow-black/40 h-20 flex items-center">
+      <header className="sticky top-0 z-40 w-full bg-[#0B0D12]/95 backdrop-blur-md border-b border-white/[0.08] shadow-lg shadow-black/40 h-16 sm:h-20 flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between gap-4">
           {/* 1. Brand Logo */}
           <Logo locale={locale} />
@@ -153,7 +153,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
 
       {/* 5. Full Mobile & Tablet Drawer Modal (< 1280px, Solid Opaque #0B0D12, Zero Bleed-Through, z-50) */}
       {mobileMenuOpen && (
-        <div className="xl:hidden fixed inset-0 z-50 bg-[#0B0D12] flex flex-col justify-between overflow-y-auto animate-in fade-in duration-200">
+        <div className="xl:hidden fixed inset-0 z-50 bg-[#0B0D12] flex flex-col h-[100dvh] animate-in fade-in duration-200">
           {/* Drawer Top Header Bar */}
           <div className="h-16 sm:h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between border-b border-white/[0.08] bg-[#0B0D12] shrink-0">
             <Logo locale={locale} />
@@ -167,52 +167,79 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
             </button>
           </div>
 
-          {/* Drawer Navigation Links */}
-          <div className="px-5 py-3 sm:px-6 sm:py-4 flex-1 flex flex-col justify-center max-w-md mx-auto w-full">
-            {/* Language Selector in Drawer */}
-            <div className="mb-3 pb-3 border-b border-white/[0.08] flex items-center justify-between">
-              <span className="text-xs font-bold text-shop-muted">
-                {isArabic ? "لغة الموقع" : "Language"}
-              </span>
-              <LanguageSwitcher currentLocale={locale} size="sm" variant="segmented" />
-            </div>
+          {/* Scrollable Middle Content: Language + Nav Cards + Workshop Info */}
+          <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
+            <div className="max-w-md mx-auto w-full space-y-4">
+              {/* Language Selector */}
+              <div className="px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-300">
+                  {isArabic ? "لغة الموقع" : "Language"}
+                </span>
+                <LanguageSwitcher currentLocale={locale} size="sm" variant="segmented" />
+              </div>
 
-            <nav className="flex flex-col w-full">
-              {navLinks.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    prefetch={true}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`group flex items-center justify-between py-2.5 border-b border-white/[0.06] last:border-b-0 transition-all ${
-                      active
-                        ? "text-shop-gold font-extrabold text-base"
-                        : "text-slate-300 hover:text-white font-semibold text-sm sm:text-base"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      {active ? (
-                        <span className="w-1.5 h-4 rounded-full bg-shop-gold shadow-[0_0_8px_rgba(245,184,0,0.8)]" />
+              {/* Navigation Links */}
+              <nav className="flex flex-col gap-2 w-full">
+                {navLinks.map((link) => {
+                  const active = isActive(link.href);
+                  const Icon = link.icon;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      prefetch={true}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`group flex items-center justify-between px-3.5 py-2.5 rounded-xl border transition-all ${
+                        active
+                          ? "bg-shop-gold/10 border-shop-gold/35 text-shop-gold font-extrabold shadow-sm shadow-shop-gold/10"
+                          : "bg-white/[0.02] hover:bg-white/[0.05] border-white/[0.06] text-slate-200 hover:text-white font-semibold"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                            active
+                              ? "bg-shop-gold text-neutral-950"
+                              : "bg-white/[0.05] text-slate-400 group-hover:text-shop-gold"
+                          }`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        <span className="text-sm sm:text-base">{link.label}</span>
+                      </div>
+                      {isArabic ? (
+                        <ArrowLeft className={`w-4 h-4 transition-transform group-hover:-translate-x-1 ${active ? "text-shop-gold" : "text-slate-500"}`} />
                       ) : (
-                        <span className="w-1.5 h-4 rounded-full bg-transparent group-hover:bg-white/20 transition-colors" />
+                        <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${active ? "text-shop-gold" : "text-slate-500"}`} />
                       )}
-                      <span>{link.label}</span>
-                    </div>
-                    {isArabic ? (
-                      <ArrowLeft className={`w-4 h-4 transition-transform group-hover:-translate-x-1 ${active ? "text-shop-gold" : "text-slate-500"}`} />
-                    ) : (
-                      <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${active ? "text-shop-gold" : "text-slate-500"}`} />
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              {/* Compact Workshop Quick Info */}
+              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-2 text-xs text-slate-300">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-shop-gold shrink-0" />
+                  <span>
+                    {isArabic
+                      ? "السبت – الخميس: 9 ص – 10 م | الجمعة: بعد العصر"
+                      : "Sat–Thu: 9 AM – 10 PM | Fri: After Asr"}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400 pt-1 border-t border-white/[0.05]">
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-shop-gold shrink-0" />
+                    <span>{isArabic ? "حي الأمير عبدالمجيد، جدة" : "Prince Abdulmajeed, Jeddah"}</span>
+                  </span>
+                  <span className="font-mono text-shop-gold font-semibold">CR: 7040610946</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Drawer Action CTAs */}
-          <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-t border-white/[0.08] bg-[#0B0D12] shrink-0">
+          {/* Drawer Action CTAs (Pinned at Bottom) */}
+          <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-white/[0.08] bg-[#0B0D12] shrink-0">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-md mx-auto w-full">
               <Link
                 href={`/${locale}/book/`}
