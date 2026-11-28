@@ -1,7 +1,7 @@
 import React from "react";
 import { getDictionary, isRtl } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
-import { MapPin, Phone, MessageCircle, Clock, ExternalLink, Navigation } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Clock, ExternalLink, Navigation, QrCode, Download } from "lucide-react";
 import { ServiceInquiryForm } from "@/components/ServiceInquiryForm";
 
 export default function ContactPage({ params }: { params: { locale: string } }) {
@@ -149,6 +149,49 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
                 <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/10 font-medium">{isArabic ? "تحويل الأهلي SNB" : "SNB Transfer"}</span>
                 <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/10 font-medium">{isArabic ? "كاش نقداً" : "Cash"}</span>
                 <span className="px-2.5 py-1 rounded-lg bg-neutral-900 border border-white/10 font-medium">Apple Pay</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 5: Workshop QR Code for Invoices, Counters & Sharing */}
+          <div className="p-6 rounded-3xl bg-shop-card border border-shop-gold/30 glossy-panel space-y-4">
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <QrCode className="w-5 h-5 text-shop-gold" />
+              <span>{isArabic ? "باركود الموقع للطباعة والمشاركة (QR Code)" : "Workshop QR Code"}</span>
+            </h2>
+
+            <div className="flex flex-col sm:flex-row items-center gap-5">
+              {/* White background container for effortless scanning */}
+              <div className="p-3 rounded-2xl bg-white shadow-xl shrink-0">
+                <img
+                  src="/qr.png"
+                  alt="Markaz Jeddah QR Code"
+                  width={140}
+                  height={140}
+                  className="w-32 h-32 object-contain"
+                />
+              </div>
+
+              <div className="space-y-2 text-center sm:text-start">
+                <p className="text-xs font-semibold text-slate-200">
+                  {isArabic
+                    ? "امسح الباركود بكاميرا الجوال لفتح الموقع ومشاركته فوراً."
+                    : "Scan with your smartphone camera to open and share our website."}
+                </p>
+                <p className="text-[11px] text-shop-muted">
+                  {isArabic
+                    ? "مخصص للطباعة على الفواتير، كروت العمل، وطاولة الاستقبال."
+                    : "Ready for printing on invoices, business cards, and reception counter."}
+                </p>
+
+                <a
+                  href="/qr.png"
+                  download="markazjeddah-qr.png"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-shop-gold hover:bg-shop-gold-hover text-neutral-950 font-bold text-xs transition-all active:scale-95 shadow-md shadow-shop-gold/20"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>{isArabic ? "تحميل صورة الباركود للطباعة" : "Download QR Code Image"}</span>
+                </a>
               </div>
             </div>
           </div>
