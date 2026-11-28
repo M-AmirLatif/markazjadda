@@ -154,8 +154,8 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
       {/* 5. Full Mobile & Tablet Drawer Modal (< 1280px, Solid Opaque #0B0D12, Zero Bleed-Through, z-50) */}
       {mobileMenuOpen && (
         <div className="xl:hidden fixed inset-0 z-50 bg-[#0B0D12] flex flex-col justify-between overflow-y-auto animate-in fade-in duration-200">
-          {/* Drawer Top Header Bar (Exact match to main header: 80px h-20, identical padding, zero shift) */}
-          <div className="h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between border-b border-white/[0.08] bg-[#0B0D12] shrink-0">
+          {/* Drawer Top Header Bar */}
+          <div className="h-16 sm:h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between border-b border-white/[0.08] bg-[#0B0D12] shrink-0">
             <Logo locale={locale} />
             <button
               type="button"
@@ -168,9 +168,9 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
           </div>
 
           {/* Drawer Navigation Links */}
-          <div className="p-5 sm:p-8 flex-1 flex flex-col justify-start max-w-md mx-auto w-full">
+          <div className="px-5 py-3 sm:px-6 sm:py-4 flex-1 flex flex-col justify-center max-w-md mx-auto w-full">
             {/* Language Selector in Drawer */}
-            <div className="mb-6 pb-5 border-b border-white/[0.08] flex items-center justify-between">
+            <div className="mb-3 pb-3 border-b border-white/[0.08] flex items-center justify-between">
               <span className="text-xs font-bold text-shop-muted">
                 {isArabic ? "لغة الموقع" : "Language"}
               </span>
@@ -186,9 +186,9 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
                     href={link.href}
                     prefetch={true}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`group flex items-center justify-between py-3.5 border-b border-white/[0.06] transition-all ${
+                    className={`group flex items-center justify-between py-2.5 border-b border-white/[0.06] last:border-b-0 transition-all ${
                       active
-                        ? "text-shop-gold font-extrabold text-base sm:text-lg"
+                        ? "text-shop-gold font-extrabold text-base"
                         : "text-slate-300 hover:text-white font-semibold text-sm sm:text-base"
                     }`}
                   >
@@ -212,13 +212,13 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
           </div>
 
           {/* Drawer Action CTAs */}
-          <div className="p-5 sm:p-6 border-t border-white/[0.08] bg-[#0B0D12] shrink-0">
-            <div className="flex flex-col gap-3 max-w-md mx-auto w-full">
+          <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-t border-white/[0.08] bg-[#0B0D12] shrink-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-md mx-auto w-full">
               <Link
                 href={`/${locale}/book/`}
                 prefetch={true}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full h-12 flex items-center justify-center gap-2 rounded-xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-amber-400 via-shop-gold to-yellow-500 text-neutral-950 shadow-xl shadow-shop-gold/25 active:scale-95 transition-all"
+                className="w-full h-11 flex items-center justify-center gap-2 rounded-xl text-sm font-extrabold bg-gradient-to-r from-amber-400 via-shop-gold to-yellow-500 text-neutral-950 shadow-xl shadow-shop-gold/25 active:scale-95 transition-all"
               >
                 <Calendar className="w-4 h-4" />
                 <span>{dict.nav.bookNow}</span>
@@ -226,7 +226,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
 
               <a
                 href={`tel:${siteConfig.contact.phoneRaw}`}
-                className="w-full h-12 flex items-center justify-center gap-2 rounded-xl text-sm font-bold text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 active:scale-95 transition-all"
+                className="w-full h-11 flex items-center justify-center gap-2 rounded-xl text-sm font-bold text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 active:scale-95 transition-all"
               >
                 <Phone className="w-4 h-4 text-shop-gold" />
                 <span className="phone-number ltr-number font-mono">{siteConfig.contact.phoneDisplay}</span>
