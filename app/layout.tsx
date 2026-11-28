@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "مركز جدة - Markaz Jeddah",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "لوحة واجهة ورشة مركز جدة",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "مركز جدة | ورشة سمكرة وبوية فرن وصيانة سيارات",
     description: "سمكرة متقنة، بوية فرن، وميكانيكا وكهرباء سيارات بجدة.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.jpg?v=2"],
   },
   keywords: [
     "مركز جدة",
