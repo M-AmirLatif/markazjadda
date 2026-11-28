@@ -223,11 +223,11 @@ export default function AboutPage({ params }: { params: { locale: string } }) {
           </div>
 
           <a
-            href={`tel:${siteConfig.supervisor.phoneRaw}`}
+            href={`tel:${siteConfig.contact.phoneRaw}`}
             className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-shop-charcoal hover:bg-neutral-800 text-white border border-shop-border font-bold text-xs sm:text-sm transition-all"
           >
-            <span>{isArabic ? "الاتصال بالإدارة:" : "Call Management:"}</span>
-            <span className="text-shop-gold phone-number">{siteConfig.supervisor.phone}</span>
+            <span>{isArabic ? "الاتصال بالورشة:" : "Call Workshop:"}</span>
+            <span className="text-shop-gold phone-number">{siteConfig.contact.phoneDisplay}</span>
           </a>
         </div>
       </section>

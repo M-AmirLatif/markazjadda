@@ -124,7 +124,6 @@ export default function ServicesPage({ params }: { params: { locale: string } })
           const title = isArabic ? svc.titleAr : svc.titleEn;
           const description = isArabic ? svc.descriptionAr : svc.descriptionEn;
           const steps = isArabic ? svc.stepsAr : svc.stepsEn;
-          const signName = isArabic ? svc.signNameAr : svc.signNameEn;
           const badge = isArabic ? svc.badgeAr : svc.badgeEn;
           const media = serviceMediaMap[svc.id] || {
             type: "image",
@@ -155,9 +154,6 @@ export default function ServicesPage({ params }: { params: { locale: string } })
                     {serviceIcons[svc.icon] || <Wrench className="w-7 h-7 text-shop-gold" />}
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-shop-muted block">
-                      {isArabic ? `الاسم في لافتة الورشة: ${signName}` : `Shop Sign: ${signName}`}
-                    </span>
                     <h2 className="text-xl sm:text-2xl font-extrabold text-white">
                       {title}
                     </h2>
@@ -210,36 +206,6 @@ export default function ServicesPage({ params }: { params: { locale: string } })
                         <span>{isArabic ? svc.experienceBadgeAr : svc.experienceBadgeEn}</span>
                       </span>
                     )}
-                  </div>
-                )}
-
-                {/* Assigned Master Craftsman Card (Worker Profile) */}
-                {assignedSpecialist && (
-                  <div className="p-3.5 sm:p-4 rounded-2xl bg-shop-charcoal/90 border border-shop-gold/30 flex items-center gap-3.5 shadow-md">
-                    <img
-                      src={assignedSpecialist.imageThumb}
-                      alt={isArabic ? assignedSpecialist.nameAr : assignedSpecialist.nameEn}
-                      className="w-12 h-12 rounded-xl object-cover object-center border border-shop-gold/40 shrink-0"
-                    />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[10px] font-bold text-shop-gold bg-shop-gold/10 px-2 py-0.5 rounded-md border border-shop-gold/20">
-                          {isArabic ? assignedSpecialist.experienceAr : assignedSpecialist.experienceEn}
-                        </span>
-                        <span className="text-[10px] text-emerald-400 font-semibold">
-                          {isArabic ? "• إشراف وتنفيذ مباشر" : "• Direct Execution"}
-                        </span>
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-white leading-snug mt-1">
-                        {isArabic ? assignedSpecialist.nameAr : assignedSpecialist.nameEn}
-                        <span className="text-shop-gold text-xs ms-1.5 font-normal">
-                          ({isArabic ? assignedSpecialist.roleAr : assignedSpecialist.roleEn})
-                        </span>
-                      </h4>
-                      <p className="text-[11px] text-shop-muted leading-snug mt-0.5">
-                        {isArabic ? assignedSpecialist.specialtyAr : assignedSpecialist.specialtyEn}
-                      </p>
-                    </div>
                   </div>
                 )}
 

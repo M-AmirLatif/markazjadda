@@ -79,18 +79,8 @@ export const Footer: React.FC<FooterProps> = ({ locale, dict }) => {
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/book/`} prefetch={true} className="hover:text-shop-gold transition-colors">
-                  {dict.nav.book}
-                </Link>
-              </li>
-              <li>
                 <Link href={`/${locale}/faq/`} prefetch={true} className="hover:text-shop-gold transition-colors">
                   {dict.nav.faq}
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${locale}/privacy/`} className="hover:text-shop-gold transition-colors text-xs text-shop-muted">
-                  {dict.common.privacy}
                 </Link>
               </li>
             </ul>

@@ -25,7 +25,6 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
     { href: `/${locale}/gallery/`, label: dict.nav.gallery, icon: Images },
     { href: `/${locale}/about/`, label: dict.nav.about, icon: ShieldCheck },
     { href: `/${locale}/contact/`, label: dict.nav.contact, icon: MapPin },
-    { href: `/${locale}/faq/`, label: dict.nav.faq, icon: HelpCircle },
   ];
 
   // Eagerly prefetch all pages immediately when header mounts so transitions are instant (0ms)
@@ -36,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
       } catch {}
     });
     try {
-      router.prefetch(`/${locale}/book/`);
+      router.prefetch(`/${locale}/faq/`);
     } catch {}
   }, [locale, router]);
 
@@ -114,9 +113,9 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
 
             {/* Book Now Primary CTA */}
             <Link
-              href={`/${locale}/book/`}
+              href={`/${locale}/contact/`}
               prefetch={true}
-              onMouseEnter={() => handleWarmup(`/${locale}/book/`)}
+              onMouseEnter={() => handleWarmup(`/${locale}/contact/`)}
               className="h-10 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-shop-gold to-yellow-500 hover:brightness-105 active:scale-95 text-neutral-950 font-extrabold text-sm transition-all shadow-md shadow-amber-500/20 flex items-center gap-2 whitespace-nowrap"
             >
               <Calendar className="w-4 h-4 shrink-0" />
@@ -242,7 +241,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, dict }) => {
           <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-white/[0.08] bg-[#0B0D12] shrink-0">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-md mx-auto w-full">
               <Link
-                href={`/${locale}/book/`}
+                href={`/${locale}/contact/`}
                 prefetch={true}
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full h-11 flex items-center justify-center gap-2 rounded-xl text-sm font-extrabold bg-gradient-to-r from-amber-400 via-shop-gold to-yellow-500 text-neutral-950 shadow-xl shadow-shop-gold/25 active:scale-95 transition-all"

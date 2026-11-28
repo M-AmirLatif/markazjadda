@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.markazjeddah.site";
-  const routes = ["", "/services", "/gallery", "/about", "/book", "/contact", "/faq", "/privacy"];
+  const routes = ["", "/services", "/gallery", "/about", "/contact", "/faq"];
   const locales = ["ar", "en"];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
