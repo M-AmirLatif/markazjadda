@@ -25,6 +25,7 @@ import {
   ChevronLeft,
   MapPin,
   ExternalLink,
+  Navigation,
 } from "lucide-react";
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -566,6 +567,109 @@ export default function HomePage({ params }: { params: { locale: string } }) {
               </div>
             );
           })}
+        </div>
+
+        {/* Leave a Review CTA on Google Maps */}
+        <div className="mt-12 text-center p-6 sm:p-8 rounded-3xl bg-neutral-900/80 border border-shop-gold/30 max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+          <div className="text-center sm:text-start">
+            <h3 className="text-base font-bold text-white mb-1">
+              {isArabic ? "هل زرت ورشة مركز جدة مؤخراً؟" : "Visited Markaz Jeddah Recently?"}
+            </h3>
+            <p className="text-xs text-shop-muted">
+              {isArabic
+                ? "رأيك يهمنا ويساعد الآخرين في اختيار خدمات السمكرة والبوية الموثوقة."
+                : "Your feedback helps other car owners find trusted collision & paint repairs."}
+            </p>
+          </div>
+          <a
+            href={siteConfig.location.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-shop-gold hover:bg-shop-gold-hover text-neutral-950 font-bold text-xs sm:text-sm transition-all active:scale-95 shadow-md shrink-0"
+          >
+            <Star className="w-4 h-4 fill-current text-neutral-950" />
+            <span>{isArabic ? "أضف تقييمك على خرائط جوجل" : "Review Us on Google Maps"}</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </section>
+
+      {/* Strategic Location & Jeddah Serving Districts (Local SEO Section) */}
+      <section className="py-16 bg-shop-charcoal/40 border-t border-shop-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-xs font-bold text-shop-gold uppercase tracking-wider bg-shop-gold/10 px-3 py-1 rounded-full border border-shop-gold/20 inline-block">
+              {isArabic ? "الموقع ونطاق الخدمة" : "Strategic Location"}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-3 mb-2">
+              {isArabic ? "موقع إستراتيجي يخدم جميع أحياء جنوب ووسط جدة" : "Convenient Location Serving South & Central Jeddah"}
+            </h2>
+            <p className="text-xs sm:text-sm text-shop-muted">
+              {isArabic
+                ? "موقع حيوي يسهل الوصول إليه مباشرة من الطرق السريعة وبجوار أهم المراكز الحيوية للسيارات."
+                : "Easily accessible from major Jeddah expressways, directly adjacent to key automotive landmarks."}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Landmark 1 */}
+            <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-shop-gold/15 text-shop-gold flex items-center justify-center font-bold">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-white">
+                {isArabic ? "بجوار محطة الفحص الدوري بجدة" : "Near Periodic Inspection Station"}
+              </h3>
+              <p className="text-xs text-shop-muted leading-relaxed">
+                {isArabic
+                  ? "موقع مثالي لإصلاح عضلات وميكانيكا وأنوار وهيكل السيارة وتجهيزها لاجتياز الفحص الدوري بنجاح من أول مرة."
+                  : "Prime spot for mechanical, suspension, lighting, and body preparation before passing your periodic inspection."}
+              </p>
+            </div>
+
+            {/* Landmark 2 */}
+            <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-shop-gold/15 text-shop-gold flex items-center justify-center font-bold">
+                <Wrench className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-white">
+                {isArabic ? "بالقرب من معارض وحراج السيارات" : "Close to Al-Jawharah Haraj"}
+              </h3>
+              <p className="text-xs text-shop-muted leading-relaxed">
+                {isArabic
+                  ? "على مقربة من معارض وحراج السيارات بحي الجوهرة لتجديد بودي وبوية السيارات قبل البيع أو بعد الشراء."
+                  : "Located near Al Jawharah automotive showrooms to restore exterior paint and bodywork before or after sale."}
+              </p>
+            </div>
+
+            {/* Landmark 3 */}
+            <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-shop-gold/15 text-shop-gold flex items-center justify-center font-bold">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-white">
+                {isArabic ? "خدمة سريعة لأحياء جدة المجاورة" : "Serving Key Jeddah Districts"}
+              </h3>
+              <p className="text-xs text-shop-muted leading-relaxed">
+                {isArabic
+                  ? "نخدم سكان أحياء: الأمير عبدالمجيد، الوزيرية، السنابل، الإسكان، الخمرة، العدل، والجامعة بسهولة وصول تامة."
+                  : "Fast access for residents in Prince Abdulmajeed, Al Waziriyah, Al Sanabel, Al Khumrah, and nearby neighborhoods."}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <a
+              href={siteConfig.location.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-neutral-900 border border-shop-gold/40 hover:border-shop-gold text-shop-gold font-bold text-xs sm:text-sm transition-all"
+            >
+              <Navigation className="w-4 h-4" />
+              <span>{isArabic ? "فتح الموقع مباشرة على خرائط جوجل (Google Maps)" : "Open Location in Google Maps"}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </section>
 

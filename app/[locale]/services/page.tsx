@@ -1,7 +1,7 @@
 import React from "react";
 import { getDictionary, isRtl } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
-import { Wrench, PaintBucket, Sparkles, Cog, Zap, MessageCircle, CheckCircle2, ArrowRight, ArrowLeft, ShieldCheck, Tag, Award } from "lucide-react";
+import { Wrench, PaintBucket, Sparkles, Cog, Zap, MessageCircle, CheckCircle2, ArrowRight, ArrowLeft, ShieldCheck, Tag, Award, Clock, FileText, Car } from "lucide-react";
 import { ServiceInquiryForm } from "@/components/ServiceInquiryForm";
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -252,6 +252,209 @@ export default function ServicesPage({ params }: { params: { locale: string } })
           );
         })}
       </div>
+
+      {/* Accident Repair Permit (إذن الإصلاح) 3-Step Guide */}
+      <section className="mt-24 p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-blue-950/40 via-shop-card to-neutral-900 border border-blue-500/30 shadow-2xl">
+        <div className="max-w-3xl mb-8">
+          <span className="text-xs font-bold text-blue-400 uppercase tracking-wider bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20 inline-block mb-3">
+            {isArabic ? "نظام إذن إصلاح المركبات الرسمي" : "Official Vehicle Repair Permit System"}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+            {isArabic ? "كيف تستقبل ورشتنا سيارات الحوادث بموجب إذن رسمي؟" : "How We Process Accident Repair Permits"}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {isArabic
+              ? "نستقبل السيارات المتضررة من الحوادث وفق الإجراءات النظامية المعتمدة من المرور ونجم ومنصة ارتح لضمان حقوقك وسلامة إجراءات سيارتك."
+              : "We accept collision vehicles following official procedures approved by Moroor, Najm, and Ertah to ensure full regulatory compliance."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Step 1 */}
+          <div className="p-5 rounded-2xl bg-neutral-900/80 border border-white/10 space-y-3 relative">
+            <span className="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 font-extrabold flex items-center justify-center text-sm border border-blue-500/30">
+              1
+            </span>
+            <h3 className="text-base font-bold text-white">
+              {isArabic ? "إصدار إذن الإصلاح إلكترونياً" : "Issue Permit Online"}
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {isArabic
+                ? "يتم إصدار ورقة وإذن الإصلاح عبر تطبيق أبشر (للحوادث المسجلة لدى المرور) أو تطبيق نجم (للحوادث المباشرة من نجم) دون الحاجة لمراجعة أقسام المرور."
+                : "Issue your repair permit online via the Absher app (for police-reported accidents) or Najm app without visiting traffic departments."}
+            </p>
+          </div>
+
+          {/* Step 2 */}
+          <div className="p-5 rounded-2xl bg-neutral-900/80 border border-white/10 space-y-3 relative">
+            <span className="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 font-extrabold flex items-center justify-center text-sm border border-blue-500/30">
+              2
+            </span>
+            <h3 className="text-base font-bold text-white">
+              {isArabic ? "إرسال رقم الإذن وصور الصدمة" : "Send Permit & Photos"}
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {isArabic
+                ? "أرسل لنا رقم إذن الإصلاح مع صور زوايا الصدمة عبر واتساب مباشرة لمعاينة التلف وتنسيق موعد إدخال السيارة للورشة فوراً."
+                : "Send your permit number alongside clear damage photos via WhatsApp to evaluate repairs and schedule vehicle entry."}
+            </p>
+          </div>
+
+          {/* Step 3 */}
+          <div className="p-5 rounded-2xl bg-neutral-900/80 border border-white/10 space-y-3 relative">
+            <span className="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 font-extrabold flex items-center justify-center text-sm border border-blue-500/30">
+              3
+            </span>
+            <h3 className="text-base font-bold text-white">
+              {isArabic ? "التوثيق والإصلاح المعتمد" : "Inspection & Handover"}
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {isArabic
+                ? "نقوم بمطابقة رقم اللوحة، تسجيل قراءة العداد، التقاط 5 صور شاملة للمركبة، ثم البدء بالسمكرة وبوية الفرن وتسليمها بحالة الوكالة."
+                : "We verify license plate, record mileage, document 5 vehicle inspection photos, execute precision body & oven painting, and deliver."}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>{isArabic ? "معتمدون للتعامل مع منصات نجم والمرور وارتح" : "Accredited with Najm, Moroor & Ertah platforms"}</span>
+          </div>
+          <a
+            href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
+              isArabic
+                ? "السلام عليكم، لدي إذن إصلاح رسمي وأرغب بالتنسيق معكم لإصلاح سيارتي في مركز جدة."
+                : "Hello Markaz Jeddah, I have an official repair permit and would like to coordinate repairing my car."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition-all shadow-md shrink-0"
+          >
+            <MessageCircle className="w-4 h-4 fill-current" />
+            <span>{isArabic ? "استفسر بخصوص إذن الإصلاح" : "Inquire About Permit"}</span>
+          </a>
+        </div>
+      </section>
+
+      {/* Transparent Pricing & Turnaround Time Reference Table */}
+      <section className="mt-20">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-xs font-bold text-shop-gold uppercase tracking-wider bg-shop-gold/10 px-3 py-1 rounded-full border border-shop-gold/20 inline-block">
+            {isArabic ? "الشفافية والالتزام" : "Pricing & Turnaround Guide"}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-3 mb-2">
+            {isArabic ? "دليل المدة والأسعار التقديرية للخدمات" : "Estimated Time & Cost Reference"}
+          </h2>
+          <p className="text-xs sm:text-sm text-shop-muted">
+            {isArabic
+              ? "مدد زمنية محددة وأسعار واضحة تعتمد على حجم الصدمة ونظافة وموديل السيارة."
+              : "Clear timelines and transparent starting estimates based on vehicle condition and damage extent."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* Card 1 */}
+          <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel space-y-4 flex flex-col justify-between">
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-shop-gold/15 text-shop-gold flex items-center justify-center font-bold mb-3">
+                <Wrench className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-white mb-1">
+                {isArabic ? "تعديل صدمات خفيفة وشفط بارد" : "Minor Dent & PDR"}
+              </h3>
+              <p className="text-xs text-shop-muted leading-relaxed">
+                {isArabic ? "سحب وتعديل الصدمات البسيطة دون إتلاف بوية الوكالة." : "Paintless dent removal and light dent pulling."}
+              </p>
+            </div>
+            <div className="pt-3 border-t border-white/5 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between text-slate-300">
+                <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-shop-gold" /> {isArabic ? "المدة:" : "Time:"}</span>
+                <span className="font-bold text-white">{isArabic ? "1 – 2 يوم عمل" : "1–2 Workdays"}</span>
+              </div>
+              <div className="flex items-center justify-between text-slate-300">
+                <span className="flex items-center gap-1.5"><Tag className="w-3.5 h-3.5 text-shop-gold" /> {isArabic ? "السعر:" : "Price:"}</span>
+                <span className="font-bold text-shop-gold">{isArabic ? "حسب حجم الصدمة" : "Based on damage"}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2 */}
+          <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel space-y-4 flex flex-col justify-between">
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-shop-gold/15 text-shop-gold flex items-center justify-center font-bold mb-3">
+                <PaintBucket className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-white mb-1">
+                {isArabic ? "رش قطعة واحدة بوية فرن" : "Single Panel Paint"}
+              </h3>
+              <p className="text-xs text-shop-muted leading-relaxed">
+                {isArabic ? "رش رفرف، باب، أو صدام مع مطابقة دقيقة للون وتجفيف بالفرن." : "Fender, door or bumper paint with oven baking."}
+              </p>
+            </div>
+            <div className="pt-3 border-t border-white/5 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between text-slate-300">
+                <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-shop-gold" /> {isArabic ? "المدة:" : "Time:"}</span>
+                <span className="font-bold text-white">{isArabic ? "1 – 2 يوم عمل" : "1–2 Workdays"}</span>
+              </div>
+              <div className="flex items-center justify-between text-slate-300">
+                <span className="flex items-center gap-1.5"><Tag className="w-3.5 h-3.5 text-shop-gold" /> {isArabic ? "السعر:" : "Price:"}</span>
+                <span className="font-bold text-shop-gold">{isArabic ? "سعر منافس بالقطعة" : "Fair per-panel quote"}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 3 */}
+          <div className="p-6 rounded-3xl bg-shop-card border border-shop-border glossy-panel space-y-4 flex flex-col justify-between">
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-shop-gold/15 text-shop-gold flex items-center justify-center font-bold mb-3">
+                <Car className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-white mb-1">
+                {isArabic ? "سمكرة صدمات وتعديل شاسيه" : "Chassis & Collision Repair"}
+              </h3>
+              <p className="text-xs text-shop-muted leading-relaxed">
+                {isArabic ? "إصلاح الصدمات القوية وتعديل خطوط الشاسيه والفواصل." : "Structural straightening and major dent restoration."}
+              </p>
+            </div>
+            <div className="pt-3 border-t border-white/5 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between text-slate-300">
+                <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-shop-gold" /> {isArabic ? "المدة:" : "Time:"}</span>
+                <span className="font-bold text-white">{isArabic ? "2 – 4 أيام عمل" : "2–4 Workdays"}</span>
+              </div>
+              <div className="flex items-center justify-between text-slate-300">
+                <span className="flex items-center gap-1.5"><Tag className="w-3.5 h-3.5 text-shop-gold" /> {isArabic ? "السعر:" : "Price:"}</span>
+                <span className="font-bold text-shop-gold">{isArabic ? "يبدأ من ~2,000 ريال" : "Starts ~2,000 SAR"}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 4 */}
+          <div className="p-6 rounded-3xl bg-shop-card border border-shop-gold/30 glossy-panel space-y-4 flex flex-col justify-between shadow-xl">
+            <div>
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold mb-3">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-white mb-1">
+                {isArabic ? "رش كامل السيارة بوية فرن" : "Full Car Oven Paint"}
+              </h3>
+              <p className="text-xs text-shop-muted leading-relaxed">
+                {isArabic ? "تجديد كامل اللون مع روغن كريستالي فائق اللمعان وضمان سنتين." : "Complete respray with crystal Rogan & 2-year warranty."}
+              </p>
+            </div>
+            <div className="pt-3 border-t border-white/5 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between text-slate-300">
+                <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-shop-gold" /> {isArabic ? "المدة:" : "Time:"}</span>
+                <span className="font-bold text-white">{isArabic ? "4 – 6 أيام عمل" : "4–6 Workdays"}</span>
+              </div>
+              <div className="flex items-center justify-between text-slate-300">
+                <span className="flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> {isArabic ? "الضمان:" : "Warranty:"}</span>
+                <span className="font-bold text-emerald-400">{isArabic ? "ضمان سنتين معتمد" : "2-Year Warranty"}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Interactive Service Inquiry & WhatsApp Estimator Form */}
       <div className="mt-20">

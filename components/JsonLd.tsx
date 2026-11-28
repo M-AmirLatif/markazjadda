@@ -28,6 +28,47 @@ export const JsonLd: React.FC<JsonLdProps> = ({ locale }) => {
       "postalCode": siteConfig.location.postalCode,
       "addressCountry": "SA"
     },
+    "areaServed": [
+      { "@type": "City", "name": "Jeddah" },
+      { "@type": "AdministrativeArea", "name": "Prince Abdulmajeed District" },
+      { "@type": "AdministrativeArea", "name": "Al Jawharah District" },
+      { "@type": "AdministrativeArea", "name": "Al Waziriyah District" },
+      { "@type": "AdministrativeArea", "name": "South Jeddah" }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": isArabic ? "خدمات ورشة مركز جدة" : "Markaz Jeddah Auto Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": isArabic ? "سمكرة وتعديل صدمات الهيكل والشاسيه" : "Auto Body Dent & Chassis Repair"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": isArabic ? "رش بوية فرن حراري مع ضمان سنتين" : "Oven-Baked Spray Painting with 2-Year Warranty"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": isArabic ? "إصلاح وصيانة ميكانيكية وتجهيز الفحص الدوري" : "Mechanical Repair & Periodic Inspection Preparation"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": isArabic ? "كهرباء وإلكترونيات السيارات" : "Auto Electrical Diagnostics & Repair"
+          }
+        }
+      ]
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 21.4858,
