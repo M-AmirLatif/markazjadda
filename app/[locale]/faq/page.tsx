@@ -21,8 +21,25 @@ export default function FaqPage({ params }: { params: { locale: string } }) {
       : "Hello, I have an additional question about Markaz Jeddah services."
   )}`;
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: siteConfig.faqs.map((faq) => ({
+      "@type": "Question",
+      name: isArabic ? faq.qAr : faq.qEn,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: isArabic ? faq.aAr : faq.aEn,
+      },
+    })),
+  };
+
   return (
     <div className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span className="text-xs font-bold text-shop-gold uppercase tracking-wider bg-shop-gold/10 px-3 py-1 rounded-full border border-shop-gold/20">

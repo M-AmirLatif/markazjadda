@@ -16,7 +16,7 @@ A complete, production-ready, bilingual (Arabic + English), **frontend-only stat
   - Zero runtime server or database dependencies.
 - **Components & Icons:** Lucide React icons & Framer Motion.
 - **Static Actions:** All CTAs, service requests, and bookings generate formatted WhatsApp message links (`wa.me`) or direct phone links (`tel:`).
-- **Embedded Map:** Plain Google Maps iframe embed for Plus Code `C7V9+P79` (no API key required).
+- **Embedded Map:** Plain Google Maps iframe embed for `Johra Marat Siarat, Prince Abdulmajeed, Jeddah 22333` (no API key required).
 - **Privacy First:** No cookies, no trackers. Optional Google Analytics ID slot in config (disabled by default).
 
 ---
@@ -214,6 +214,6 @@ All unverified claims have been removed from the public site and collected in `O
 - **Experience:** 3–4 years of specialized experience in denting & oven painting across famous auto body workshops in Jeddah (with 5+ years total automotive workshop experience)
 - **Pricing:** Denting & oven paint starts from ~2,000 SAR (exact price depends on vehicle condition, car model, and damage depth)
 - **Paint Warranty:** 2-year warranty on oven-baked paint against peeling and color fading
-- **Location:** `C7V9+P79, Prince Abdulmajeed, Jeddah 22431, Saudi Arabia`
+- **Location:** `Johra Marat Siarat, Prince Abdulmajeed, Jeddah 22333, Saudi Arabia` (`https://maps.app.goo.gl/aEWt4qcpPwh6AL21A?g_st=aw`)
 - **Landmarks:** Near Tamees House restaurant & Motor Vehicles Periodic Inspection (الفحص الدوري)
 - **Customer Rating:** 4.1 from 7 Google reviews

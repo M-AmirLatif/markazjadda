@@ -541,6 +541,18 @@ export const siteConfig = {
       qEn: "What are your official operating hours at Markaz Jeddah?",
       aAr: "نستقبلكم من السبت إلى الخميس من الساعة 9:00 صباحاً حتى 10:00 مساءً، ويوم الجمعة بعد صلاة العصر من 5:00 مساءً حتى 10:00 مساءً (عند التنسيق أو حجز موعد). يمكنك الاتصال مباشرة أو التواصل عبر واتساب على 0509025410.",
       aEn: "We welcome you Saturday through Thursday from 9:00 AM to 10:00 PM, and on Friday after Asr prayer from 5:00 PM to 10:00 PM (upon appointment). You can also call or message us via WhatsApp at +966509025410 anytime."
+    },
+    {
+      qAr: "هل ورشة مركز جدة قريبة من حراج ومعارض الجوهرة والفحص الدوري بجدة؟",
+      qEn: "Is Markaz Jeddah close to Al Jawharah Car Showrooms and the Periodic Inspection station?",
+      aAr: "نعم، تقع ورشة مركز جدة في حي الأمير عبدالمجيد (جوهرة معارض السيارات، جدة 22333) بجوار مطعم تميس هاوس وعلى مقربة مباشرة من محطة الفحص الدوري ومعارض وحراج السيارات بحي الجوهرة. نخدم بسهولة سكان جنوب ووسط جدة بما فيها الأمير عبدالمجيد، الوزيرية، السنابل، الإسكان، والخمرة.",
+      aEn: "Yes, Markaz Jeddah is located in Johra Marat Siarat, Prince Abdulmajeed, Jeddah 22333 — right near Tamees House, the Motor Vehicles Periodic Inspection station, and Al Jawharah car showrooms. We conveniently serve Prince Abdulmajeed, Al Waziriyah, Al Sanabel, Al Khumrah, and South Jeddah."
+    },
+    {
+      qAr: "هل توفرون إصلاح حوادث نجم والمرور وتجهيز السيارة للفحص الدوري في جنوب جدة؟",
+      qEn: "Do you handle Najm/Moroor accident repairs and Periodic Inspection prep in South Jeddah?",
+      aAr: "نعم، نُعد وجهة معتمدة لإصلاح صدمات الحوادث بموجب إذن إصلاح رسمي من نجم أو المرور (منصة ارتح) في جنوب جدة، بالإضافة إلى فحص وتجهيز العضلات والأنوار والفرامل والهيكل لتجاوز الفحص الدوري من المرة الأولى.",
+      aEn: "Yes, we handle official Najm and Moroor (Ertah) accident repair permits in South Jeddah, as well as mechanical, lighting, brake, and body preparation to help your vehicle pass Saudi Periodic Inspection (Fahas) on the first try."
     }
   ],
   gallery: [

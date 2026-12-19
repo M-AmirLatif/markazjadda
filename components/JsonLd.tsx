@@ -14,9 +14,34 @@ export const JsonLd: React.FC<JsonLdProps> = ({ locale }) => {
     "name": isArabic ? siteConfig.name.ar : siteConfig.name.en,
     "alternateName": isArabic ? siteConfig.name.en : siteConfig.name.ar,
     "description": isArabic ? siteConfig.tagline.ar : siteConfig.tagline.en,
-    "url": "https://www.markazjeddah.site", // Canonical placeholder
+    "url": "https://www.markazjeddah.site",
+    "hasMap": siteConfig.location.googleMapsUrl,
+    "sameAs": [siteConfig.location.googleMapsUrl],
     "telephone": siteConfig.contact.phoneRaw,
     "priceRange": "$$",
+    "paymentAccepted": "Cash, Mada, Credit Card, Apple Pay, Bank Transfer",
+    "currenciesAccepted": "SAR",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Saturday",
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "opens": "09:00",
+        "closes": "22:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Friday",
+        "opens": "17:00",
+        "closes": "22:00"
+      }
+    ],
     "image": [
       "https://www.markazjeddah.site/assets/images/frontimg.webp",
       "https://www.markazjeddah.site/assets/images/6ad67255-42f1-45ff-badb-6edb019e3035.webp"
