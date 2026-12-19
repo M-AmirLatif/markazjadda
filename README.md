@@ -216,4 +216,4 @@ All unverified claims have been removed from the public site and collected in `O
 - **Paint Warranty:** 2-year warranty on oven-baked paint against peeling and color fading
 - **Location:** `Johra Marat Siarat, Prince Abdulmajeed, Jeddah 22333, Saudi Arabia` (`https://maps.app.goo.gl/aEWt4qcpPwh6AL21A?g_st=aw`)
 - **Landmarks:** Near Tamees House restaurant & Motor Vehicles Periodic Inspection (الفحص الدوري)
-- **Customer Rating:** 4.1 from 7 Google reviews
+- **Customer Rating:** 5.0 from 1 Google review (synced with live Google Business Profile)

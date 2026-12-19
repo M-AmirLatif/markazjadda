@@ -207,8 +207,8 @@ export const siteConfig = {
     topCoatEn: "2K High-Solid Crystal Clear Coat & High-Gloss Rogan Finish with 2-Year Warranty",
   },
   stats: {
-    ratingValue: 4.1,
-    ratingCount: 7,
+    ratingValue: 5.0,
+    ratingCount: 1,
     yearsOverall: "5+",
     yearsDentingPainting: "3-4",
     yearsDentingPaintingAr: "3-4 سنوات خبرة بأشهر ورش جدة",

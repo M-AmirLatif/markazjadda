@@ -216,11 +216,13 @@ export default function HomePage({ params }: { params: { locale: string } }) {
             <div className="flex items-center justify-center gap-1 text-shop-gold mb-1">
               <Star className="w-5 h-5 fill-current" />
               <span className="text-2xl sm:text-3xl font-extrabold text-white ltr-number">
-                {siteConfig.stats.ratingValue}
+                {siteConfig.stats.ratingValue.toFixed(1)}
               </span>
             </div>
             <p className="text-xs text-shop-muted">
-              {isArabic ? "تقييم العملاء (7 مراجعات على جوجل)" : "Google Maps (7 reviews)"}
+              {isArabic
+                ? `تقييم العملاء (${siteConfig.stats.ratingCount === 1 ? "مراجعة واحدة" : `${siteConfig.stats.ratingCount} مراجعات`} على جوجل)`
+                : `Google Maps (${siteConfig.stats.ratingCount} ${siteConfig.stats.ratingCount === 1 ? "review" : "reviews"})`}
             </p>
           </div>
 
@@ -523,7 +525,11 @@ export default function HomePage({ params }: { params: { locale: string } }) {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20 mb-3">
             <ShieldCheck className="w-4 h-4" />
-            <span>{isArabic ? "تقييم 4.1 من 7 مراجعات على جوجل" : "4.1 Rating from 7 Google reviews"}</span>
+            <span>
+              {isArabic
+                ? `تقييم ${siteConfig.stats.ratingValue.toFixed(1)} على خرائط جوجل (${siteConfig.stats.ratingCount === 1 ? "مراجعة واحدة" : `${siteConfig.stats.ratingCount} مراجعات`})`
+                : `${siteConfig.stats.ratingValue.toFixed(1)} Rating on Google Maps (${siteConfig.stats.ratingCount} ${siteConfig.stats.ratingCount === 1 ? "review" : "reviews"})`}
+            </span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
             {dict.home.reviewsTitle}
