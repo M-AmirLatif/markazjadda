@@ -96,8 +96,8 @@ export const JsonLd: React.FC<JsonLdProps> = ({ locale }) => {
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 21.4858,
-      "longitude": 39.1925
+      "latitude": 21.444668,
+      "longitude": 39.268464
     },
     "aggregateRating": {
       "@type": "AggregateRating",

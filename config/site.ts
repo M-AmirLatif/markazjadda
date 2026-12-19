@@ -165,7 +165,7 @@ export const siteConfig = {
       "Close to Motor Vehicles Periodic Inspection (الفحص الدوري)",
     ],
     googleMapsUrl: "https://maps.app.goo.gl/aEWt4qcpPwh6AL21A?g_st=aw",
-    googleMapsEmbedIframe: "https://www.google.com/maps?q=Dainter+paintet,+Johra+Marat+Siarat,+Prince+Abdulmajeed,+Jeddah+22333&output=embed",
+    googleMapsEmbedIframe: "https://www.google.com/maps?q=21.444668,39.268464&z=16&output=embed",
   },
   hours: {
     displayAr: "السبت – الخميس: 9:00 صباحاً – 10:00 مساءً | الجمعة: بعد العصر (5:00 مساءً – 10:00 مساءً)",
