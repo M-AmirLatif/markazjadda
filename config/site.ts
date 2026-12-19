@@ -150,12 +150,12 @@ export const siteConfig = {
     defaultWhatsAppMsgEn: "Hello Markaz Jeddah, I would like to inquire about your repair services and send photos to ask about my car.",
   },
   location: {
-    plusCode: "C7V9+P79",
-    addressAr: "C7V9+P79، حي الأمير عبد المجيد، جدة 22431، المملكة العربية السعودية",
-    addressEn: "C7V9+P79, Prince Abdulmajeed, Jeddah 22431, Saudi Arabia",
+    plusCode: "",
+    addressAr: "جوهرة معارض السيارات، حي الأمير عبد المجيد، جدة 22333، المملكة العربية السعودية",
+    addressEn: "Johra Marat Siarat, Prince Abdulmajeed, Jeddah 22333, Saudi Arabia",
     cityAr: "جدة",
     cityEn: "Jeddah",
-    postalCode: "22431",
+    postalCode: "22333",
     landmarksAr: [
       "بجوار مطعم تميس هاوس (Tamees House)",
       "بالقرب من محطة الفحص الدوري للسيارات بجدة",
@@ -164,8 +164,8 @@ export const siteConfig = {
       "Near Tamees House restaurant",
       "Close to Motor Vehicles Periodic Inspection (الفحص الدوري)",
     ],
-    googleMapsUrl: "https://maps.google.com/?q=C7V9%2BP79+Jeddah+Saudi+Arabia",
-    googleMapsEmbedIframe: "https://www.google.com/maps?q=C7V9%2BP79%2C+Prince+Abdulmajeed%2C+Jeddah+22431&output=embed",
+    googleMapsUrl: "https://maps.app.goo.gl/aEWt4qcpPwh6AL21A?g_st=aw",
+    googleMapsEmbedIframe: "https://www.google.com/maps?q=Dainter+paintet,+Johra+Marat+Siarat,+Prince+Abdulmajeed,+Jeddah+22333&output=embed",
   },
   hours: {
     displayAr: "السبت – الخميس: 9:00 صباحاً – 10:00 مساءً | الجمعة: بعد العصر (5:00 مساءً – 10:00 مساءً)",

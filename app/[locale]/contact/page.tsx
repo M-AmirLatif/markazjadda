@@ -209,7 +209,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
           />
           <div className="absolute top-4 start-4 bg-neutral-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-shop-border text-xs text-white flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-shop-gold"></span>
-            <span>Plus Code: {siteConfig.location.plusCode} (Jeddah)</span>
+            <span>{isArabic ? "حي الأمير عبد المجيد، جدة 22333" : "Prince Abdulmajeed, Jeddah 22333"}</span>
           </div>
         </div>
       </div>
