@@ -1,5 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { getDictionary, isRtl } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
+
+export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
+  return buildPageMetadata(params.locale, "contact");
+}
 import { siteConfig } from "@/config/site";
 import { MapPin, Phone, MessageCircle, Clock, ExternalLink, Navigation, QrCode, Download } from "lucide-react";
 import { ServiceInquiryForm } from "@/components/ServiceInquiryForm";

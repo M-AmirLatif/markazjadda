@@ -1,5 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
+
+export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
+  return buildPageMetadata(params.locale, "about");
+}
 import { getDictionary, isRtl } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
 import { ShieldCheck, Award, Wrench, Clock, CheckCircle2, MessageCircle } from "lucide-react";
