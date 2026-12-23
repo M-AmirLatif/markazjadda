@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { AnalyticsEvents } from "@/components/AnalyticsEvents";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -82,6 +83,7 @@ export default function RootLayout({
       </head>
       <body className="bg-shop-dark text-slate-100 antialiased selection:bg-shop-gold selection:text-neutral-950">
         <GoogleAnalytics />
+        <AnalyticsEvents />
         {children}
       </body>
     </html>

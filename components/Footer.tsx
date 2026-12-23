@@ -93,16 +93,26 @@ export const Footer: React.FC<FooterProps> = ({ locale, dict }) => {
               {isArabic ? "خدمات الورشة" : "Our Services"}
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {siteConfig.services.map((svc) => (
-                <li key={svc.id}>
-                  <Link
-                    href={`/${locale}/services/#${svc.slug}`}
-                    className="hover:text-shop-gold transition-colors flex items-center gap-2"
-                  >
-                    <span>{isArabic ? svc.titleAr : svc.titleEn}</span>
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link href={`/${locale}/dent-repair-jeddah/`} className="hover:text-shop-gold transition-colors">
+                  {isArabic ? "سمكرة وتعديل صدمات جدة" : "Dent Repair in Jeddah"}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/oven-paint-jeddah/`} className="hover:text-shop-gold transition-colors">
+                  {isArabic ? "رش بوية فرن جدة" : "Oven Paint in Jeddah"}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/accident-repair-najm-jeddah/`} className="hover:text-shop-gold transition-colors">
+                  {isArabic ? "إصلاح حوادث نجم والمرور" : "Najm & Moroor Permits"}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/periodic-inspection-prep-jeddah/`} className="hover:text-shop-gold transition-colors">
+                  {isArabic ? "تجهيز السيارة للفحص الدوري" : "Periodic Inspection Prep"}
+                </Link>
+              </li>
             </ul>
           </div>
 

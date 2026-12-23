@@ -11,10 +11,22 @@ export const JsonLd: React.FC<JsonLdProps> = ({ locale }) => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "AutoBodyShop",
+    "@id": "https://www.markazjeddah.site/#business",
     "name": isArabic ? siteConfig.name.ar : siteConfig.name.en,
-    "alternateName": isArabic ? siteConfig.name.en : siteConfig.name.ar,
-    "description": isArabic ? siteConfig.tagline.ar : siteConfig.tagline.en,
+    "alternateName": isArabic
+      ? [siteConfig.name.en, "مركز جدة للسيارات", "ورشة مركز جدة"]
+      : [siteConfig.name.ar, "Markaz Jeddah Auto Body Shop", "Markaz Jeddah Workshop"],
+    "description": isArabic
+      ? "ورشة مركز جدة لصيانة وسمكرة وتعديل صدمات السيارات ورش بوية فرن بضمان سنتين، وميكانيكا وكهرباء سيارات في حي الأمير عبدالمجيد (جوهرة معارض السيارات، جدة 22333) قرب محطة الفحص الدوري وحراج الجوهرة. معتمدون لإصلاح الحوادث بموجب إذن إصلاح رسمي من نجم والمرور (ارتح)."
+      : "Markaz Jeddah Auto Body Shop offers dent repair, chassis straightening, oven-baked car painting with a 2-year warranty, mechanical repair, periodic inspection prep, and auto electrical service in Johra Marat Siarat, Prince Abdulmajeed, Jeddah 22333, Saudi Arabia.",
     "url": "https://www.markazjeddah.site",
+    "logo": "https://www.markazjeddah.site/icon-192.png",
+    "knowsLanguage": ["ar", "en"],
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "Saudi Commercial Registration (CR)",
+      "value": siteConfig.legal.crNumber
+    },
     "hasMap": siteConfig.location.googleMapsUrl,
     "sameAs": [siteConfig.location.googleMapsUrl],
     "telephone": siteConfig.contact.phoneRaw,
@@ -48,8 +60,11 @@ export const JsonLd: React.FC<JsonLdProps> = ({ locale }) => {
     ],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Prince Abdulmajeed",
+      "streetAddress": isArabic
+        ? "جوهرة معارض السيارات، حي الأمير عبد المجيد"
+        : "Johra Marat Siarat, Prince Abdulmajeed",
       "addressLocality": "Jeddah",
+      "addressRegion": "Makkah Province",
       "postalCode": siteConfig.location.postalCode,
       "addressCountry": "SA"
     },
@@ -57,7 +72,13 @@ export const JsonLd: React.FC<JsonLdProps> = ({ locale }) => {
       { "@type": "City", "name": "Jeddah" },
       { "@type": "AdministrativeArea", "name": "Prince Abdulmajeed District" },
       { "@type": "AdministrativeArea", "name": "Al Jawharah District" },
+      { "@type": "AdministrativeArea", "name": "Al Jawharah Car Showrooms (معارض الجوهرة)" },
       { "@type": "AdministrativeArea", "name": "Al Waziriyah District" },
+      { "@type": "AdministrativeArea", "name": "Al Sanabel District" },
+      { "@type": "AdministrativeArea", "name": "Al Khumrah District" },
+      { "@type": "AdministrativeArea", "name": "Al Iskan District" },
+      { "@type": "AdministrativeArea", "name": "Al Adl District" },
+      { "@type": "AdministrativeArea", "name": "Al Jamiah District" },
       { "@type": "AdministrativeArea", "name": "South Jeddah" }
     ],
     "hasOfferCatalog": {

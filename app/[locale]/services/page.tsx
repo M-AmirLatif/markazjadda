@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getDictionary, isRtl } from "@/lib/i18n";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -7,6 +8,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   return buildPageMetadata(params.locale, "services");
 }
 import { siteConfig } from "@/config/site";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { Wrench, PaintBucket, Sparkles, Cog, Zap, MessageCircle, CheckCircle2, ArrowRight, ArrowLeft, ShieldCheck, Tag, Award, Clock, FileText, Car } from "lucide-react";
 import { ServiceInquiryForm } from "@/components/ServiceInquiryForm";
 
@@ -49,10 +51,42 @@ export default function ServicesPage({ params }: { params: { locale: string } })
   const dict = getDictionary(locale);
   const isArabic = isRtl(locale);
 
+  const baseUrl = "https://www.markazjeddah.site";
+  const langPrefix = isArabic ? "ar" : "en";
+
+  const localGuides = [
+    {
+      href: `/${locale}/dent-repair-jeddah/`,
+      title: isArabic ? "سمكرة وتعديل صدمات جدة" : "Dent & Chassis Repair in Jeddah",
+      sub: isArabic ? "الأمير عبدالمجيد ومعارض الجوهرة" : "Prince Abdulmajeed & Al Jawharah",
+    },
+    {
+      href: `/${locale}/oven-paint-jeddah/`,
+      title: isArabic ? "رش بوية فرن ضمان سنتين" : "Oven-Baked Car Paint (2-Yr Warranty)",
+      sub: isArabic ? "كبينة معزولة ومطابقة اللون" : "Sealed booth & exact color match",
+    },
+    {
+      href: `/${locale}/accident-repair-najm-jeddah/`,
+      title: isArabic ? "إصلاح حوادث نجم والمرور" : "Najm & Moroor Repair Permits",
+      sub: isArabic ? "إذن إصلاح رسمي جنوب جدة" : "Official permits in South Jeddah",
+    },
+    {
+      href: `/${locale}/periodic-inspection-prep-jeddah/`,
+      title: isArabic ? "تجهيز السيارة للفحص الدوري" : "Periodic Inspection (Fahas) Prep",
+      sub: isArabic ? "عضلات وأنوار وكهرباء قرب المحطة" : "Suspension, lights & electrical",
+    },
+  ];
+
   return (
     <div className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <BreadcrumbJsonLd
+        items={[
+          { name: isArabic ? "الرئيسية" : "Home", url: `${baseUrl}/${langPrefix}/` },
+          { name: isArabic ? "الخدمات" : "Services", url: `${baseUrl}/${langPrefix}/services/` },
+        ]}
+      />
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-20">
+      <div className="text-center max-w-3xl mx-auto mb-12">
         <span className="text-xs font-bold text-shop-gold uppercase tracking-wider bg-shop-gold/10 px-3 py-1 rounded-full border border-shop-gold/20">
           {dict.servicesPage.badge}
         </span>
@@ -62,6 +96,29 @@ export default function ServicesPage({ params }: { params: { locale: string } })
         <p className="text-sm sm:text-base text-shop-muted leading-relaxed">
           {dict.servicesPage.subtitle}
         </p>
+      </div>
+
+      {/* Specialized Jeddah Service Guides (Internal SEO Links) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-16">
+        {localGuides.map((g) => (
+          <Link
+            key={g.href}
+            href={g.href}
+            className="p-4 rounded-2xl bg-shop-card border border-shop-border hover:border-shop-gold/50 transition-all group flex items-center justify-between gap-2"
+          >
+            <div>
+              <span className="text-xs sm:text-sm font-bold text-white group-hover:text-shop-gold block transition-colors">
+                {g.title}
+              </span>
+              <span className="text-[11px] text-shop-muted block mt-0.5">{g.sub}</span>
+            </div>
+            {isArabic ? (
+              <ArrowLeft className="w-4 h-4 text-shop-gold shrink-0" />
+            ) : (
+              <ArrowRight className="w-4 h-4 text-shop-gold shrink-0" />
+            )}
+          </Link>
+        ))}
       </div>
 
       {/* Pricing, Warranty & Experience Verified Guarantee Banner */}

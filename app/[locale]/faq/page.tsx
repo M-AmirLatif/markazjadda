@@ -8,6 +8,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
 }
 import { siteConfig } from "@/config/site";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { MessageCircle, HelpCircle } from "lucide-react";
 
 export default function FaqPage({ params }: { params: { locale: string } }) {
@@ -34,8 +35,17 @@ export default function FaqPage({ params }: { params: { locale: string } }) {
     })),
   };
 
+  const baseUrl = "https://www.markazjeddah.site";
+  const langPrefix = isArabic ? "ar" : "en";
+
   return (
     <div className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <BreadcrumbJsonLd
+        items={[
+          { name: isArabic ? "الرئيسية" : "Home", url: `${baseUrl}/${langPrefix}/` },
+          { name: isArabic ? "الأسئلة الشائعة" : "FAQ", url: `${baseUrl}/${langPrefix}/faq/` },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

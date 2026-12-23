@@ -8,15 +8,24 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
 }
 import { getDictionary, isRtl } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { ShieldCheck, Award, Wrench, Clock, CheckCircle2, MessageCircle } from "lucide-react";
 
 export default function AboutPage({ params }: { params: { locale: string } }) {
   const { locale } = params;
   const dict = getDictionary(locale);
   const isArabic = isRtl(locale);
+  const baseUrl = "https://www.markazjeddah.site";
+  const langPrefix = isArabic ? "ar" : "en";
 
   return (
     <div className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <BreadcrumbJsonLd
+        items={[
+          { name: isArabic ? "الرئيسية" : "Home", url: `${baseUrl}/${langPrefix}/` },
+          { name: isArabic ? "من نحن" : "About Us", url: `${baseUrl}/${langPrefix}/about/` },
+        ]}
+      />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span className="text-xs font-bold text-shop-gold uppercase tracking-wider bg-shop-gold/10 px-3 py-1 rounded-full border border-shop-gold/20">

@@ -7,6 +7,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   return buildPageMetadata(params.locale, "contact");
 }
 import { siteConfig } from "@/config/site";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import { MapPin, Phone, MessageCircle, Clock, ExternalLink, Navigation, QrCode, Download } from "lucide-react";
 import { ServiceInquiryForm } from "@/components/ServiceInquiryForm";
 
@@ -14,6 +15,8 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
   const { locale } = params;
   const dict = getDictionary(locale);
   const isArabic = isRtl(locale);
+  const baseUrl = "https://www.markazjeddah.site";
+  const langPrefix = isArabic ? "ar" : "en";
 
   const directWhatsAppUrl = `${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
     isArabic ? siteConfig.contact.defaultWhatsAppMsgAr : siteConfig.contact.defaultWhatsAppMsgEn
@@ -21,6 +24,12 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
 
   return (
     <div className="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <BreadcrumbJsonLd
+        items={[
+          { name: isArabic ? "الرئيسية" : "Home", url: `${baseUrl}/${langPrefix}/` },
+          { name: isArabic ? "تواصل معنا" : "Contact", url: `${baseUrl}/${langPrefix}/contact/` },
+        ]}
+      />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span className="text-xs font-bold text-shop-gold uppercase tracking-wider bg-shop-gold/10 px-3 py-1 rounded-full border border-shop-gold/20">
